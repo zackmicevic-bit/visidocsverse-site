@@ -21,7 +21,8 @@
       "minutes": 7,
       "blurb": "Cloud storage is a rental locker with a master key. Keep sensitive research on your own hardware, navigable by meaning.",
       "meta": "Secure local PDF management software keeps sensitive research on your PC with on-device indexing and spatial maps on Windows. Start your free trial today!",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-01"
     },
     {
       "date": "2026-12-02",
