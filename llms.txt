@@ -30,6 +30,8 @@
 - How to Manage BibTeX Files Offline on Windows :: https://visidocsverse.com/articles/manage-bibtex-files-offline-windows :: Learn how to manage BibTeX files offline on Windows to secure your research. Avoid cloud lock-in and build a sovereign vault. Start your free trial today.
 - Best Local PDF Manager with Visual Linking for Windows :: https://visidocsverse.com/articles/local-pdf-manager-visual-linking :: Discover how a local PDF manager with visual linking replaces folders with 3D spatial maps for deeper research on Windows. Start your free trial today!
 - Secure Local PDF Management Software for Researchers :: https://visidocsverse.com/articles/secure-local-pdf-management :: Secure local PDF management software keeps sensitive research on your PC with on-device indexing and spatial maps on Windows. Start your free trial today!
+- Offline Reference Managers for Doctoral Students: Top Picks :: https://visidocsverse.com/articles/offline-reference-manager-doctoral-students :: Stop losing PDFs in folders. Discover the best offline reference managers for PhDs to maintain data sovereignty and spatial organization. Get started.
+- Zotero Alternatives for Visual Learners: Best Spatial Tools :: https://visidocsverse.com/articles/zotero-alternatives-visual-learners :: Stop treating research like a spreadsheet. Discover the best Zotero alternatives for visual learners to map ideas spatially. Find your workflow today!
 - (New articles append here as: Title :: URL :: meta description.)
 
 ## Trial and checkout (the only conversion targets — never link anything else pre-sale)
