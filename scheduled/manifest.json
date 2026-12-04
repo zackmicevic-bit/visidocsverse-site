@@ -57,7 +57,8 @@
       "minutes": 7,
       "blurb": "Offline mode is a leash, not freedom. Move from rented cloud access to owned local-first research.",
       "meta": "Stop paying for access to your own files. Discover why local-first architecture beats cloud sync for research and data ownership. Get your trial today!",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-04"
     },
     {
       "date": "2026-12-05",
