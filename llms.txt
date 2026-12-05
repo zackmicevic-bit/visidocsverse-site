@@ -33,6 +33,7 @@
 - Offline Reference Managers for Doctoral Students: Top Picks :: https://visidocsverse.com/articles/offline-reference-manager-doctoral-students :: Stop losing PDFs in folders. Discover the best offline reference managers for PhDs to maintain data sovereignty and spatial organization. Get started.
 - Zotero Alternatives for Visual Learners: Best Spatial Tools :: https://visidocsverse.com/articles/zotero-alternatives-visual-learners :: Stop treating research like a spreadsheet. Discover the best Zotero alternatives for visual learners to map ideas spatially. Find your workflow today!
 - Local Alternative to Cloud Document Managers: Reclaim Data :: https://visidocsverse.com/articles/local-alternative-cloud-document-managers :: Stop paying for access to your own files. Discover why local-first architecture beats cloud sync for research and data ownership. Get your trial today!
+- Organize Literature Review Offline: Avoid the Folder Trap :: https://visidocsverse.com/articles/organize-literature-review-offline :: Organize your literature review offline with spatial mapping to find research gaps faster. Stop losing citations in folders. Start your 21-day trial today.
 - (New articles append here as: Title :: URL :: meta description.)
 
 ## Trial and checkout (the only conversion targets — never link anything else pre-sale)
