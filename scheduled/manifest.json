@@ -91,7 +91,8 @@
       "minutes": 7,
       "blurb": "Mendeley keeps your library in its cloud. Move to offline-first tools and keep every PDF and citation on your own PC.",
       "meta": "Leaving Mendeley? Discover offline-first Mendeley alternatives that keep your library on your PC. Migrate without the cloud. Start your trial today.",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-07"
     }
   ]
 }
