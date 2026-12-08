@@ -64,24 +64,42 @@ const card = [
 const marker = '<!-- ARTICLE-INDEX:START';
 const mi = hub.indexOf(marker);
 if (mi < 0) fail('hub marker missing in articles.html');
-const lineEnd = hub.indexOf('\n', mi);
-// Insert at the top of the matching collection cluster so each cluster stays newest-first.
-const clusterHead = {
-  'Tool migrations &amp; comparisons': '<h2 id="migrations">',
-  'Offline &amp; security workflows': '<h2 id="offline-security">',
-  'Academic &amp; doctoral systems': '<h2 id="doctoral">',
+// Insert at the top of the matching collection cluster section so each cluster stays newest-first.
+// (Sections carry data-cluster for the filter pills; cards inherit their section.)
+const clusterKey = {
+  'Tool migrations &amp; comparisons': 'migrations',
+  'Offline &amp; security workflows': 'offline-security',
+  'Academic &amp; doctoral systems': 'doctoral',
 }[cluster[0]];
-let insertAt = lineEnd + 1;
-if (clusterHead) {
-  const hi = hub.indexOf(clusterHead);
-  if (hi >= 0) {
-    const subClose = hub.indexOf('</p>', hi);
-    insertAt = (subClose >= 0 ? subClose + '</p>'.length + 1 : hub.indexOf('\n', hi) + 1);
-  }
-}
+if (!clusterKey) fail('no cluster key for ' + cluster[0]);
+const secOpen = '<section class="cluster" data-cluster="' + clusterKey + '"';
+const secIdx = hub.indexOf(secOpen);
+if (secIdx < 0) fail('hub cluster section missing: ' + secOpen);
+// Insert right after the section's intro paragraph (p.sub), i.e. above its first card.
+const subCloseTag = '</p>';
+const subIdx = hub.indexOf(subCloseTag, secIdx);
+if (subIdx < 0) fail('hub cluster section has no intro paragraph: ' + clusterKey);
+const insertAt = subIdx + subCloseTag.length + 1;
 const hub2 = hub.slice(0, insertAt) + card + '\n' + hub.slice(insertAt);
 if (hub2.includes('/articles/' + due.slug + '.html')) fail('hub must use pretty URLs (no .html)');
-fs.writeFileSync(hubPath, hub2);
+
+// 2b. A–Z shelf: keep #azList alphabetically sorted by title (data-t = lowercase title).
+const azOpen = '<ul id="azList">';
+const azIdx = hub2.indexOf(azOpen);
+if (azIdx < 0) fail('hub A–Z list missing: ' + azOpen);
+const azCloseIdx = hub2.indexOf('</ul>', azIdx);
+if (azCloseIdx < 0) fail('hub A–Z list unclosed');
+const azInner = hub2.slice(azIdx + azOpen.length, azCloseIdx);
+const azItems = azInner.match(/<li data-t="[^"]*">[\s\S]*?<\/li>/g) || [];
+const azKey = due.title.toLowerCase();
+if (azItems.some(li => li.includes('/articles/' + due.slug + '">'))) fail('A–Z already lists ' + due.slug);
+azItems.push('    <li data-t="' + azKey.replace(/"/g, '') + '"><a href="/articles/' + due.slug + '">' + due.title + '</a></li>');
+azItems.sort((a, b) => {
+  const ka = a.match(/data-t="([^"]*)"/)[1], kb = b.match(/data-t="([^"]*)"/)[1];
+  return ka < kb ? -1 : ka > kb ? 1 : 0;
+});
+const hub3 = hub2.slice(0, azIdx + azOpen.length) + '\n' + azItems.join('\n') + '\n  ' + hub2.slice(azCloseIdx);
+fs.writeFileSync(hubPath, hub3);
 
 // 3. Sitemap: add article URL + bump hub lastmod.
 const smPath = path.join(ROOT, 'sitemap.xml');

@@ -47,6 +47,13 @@ section.block,#top{scroll-margin-top:70px}
 .btn-ghost:hover{background:rgba(255,255,255,.1)}
 .btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
 .micro{font-size:12.5px;color:var(--mut)}
+/* BROWSE + CATEGORY PILLS */
+.browse{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin:26px 0 0;color:var(--mut);font-size:15px}
+.browse b{color:var(--ink);font-weight:700}
+.browse a{color:var(--gold);text-underline-offset:3px}
+.browse .sep{color:var(--dim)}
+.catpills{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.catpills .tab[aria-pressed="true"]{background:linear-gradient(180deg,#ffe1a0,#f5b83f);color:#241a05;border-color:transparent}
 /* HERO */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:64px 0 54px}
@@ -184,8 +191,17 @@ footer .fl a:hover{color:var(--ink)}
   <p class="date">Research-backed guides to taming document chaos — each one earns its place.</p>
   <p>Every article here answers one specific question researchers, writers and analysts actually search when their folders stop working: how to organize thousands of PDFs offline, how to run a literature review without drowning, which note-taking setup survives contact with a real thesis. One keyword, one page, no filler. Read <a href="/editorial">how every article is made</a>.</p>
 
+  <p class="browse"><b>Browse:</b> <a href="#migrations">Migrations &amp; comparisons</a><span class="sep">·</span> <a href="#offline-security">Offline &amp; security</a><span class="sep">·</span> <a href="#doctoral">Doctoral systems</a><span class="sep">·</span> <a href="#az">All guides A–Z</a></p>
+  <div class="catpills" id="catPills" role="group" aria-label="Filter guides by category">
+    <button type="button" class="tab on" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="tab" data-filter="migrations" aria-pressed="false">Migrations</button>
+    <button type="button" class="tab" data-filter="offline-security" aria-pressed="false">Offline &amp; Security</button>
+    <button type="button" class="tab" data-filter="doctoral" aria-pressed="false">Doctoral</button>
+  </div>
+
   <h2>Latest articles</h2>
-  <!-- ARTICLE-INDEX:START — the article builder injects one entry per published article here (newest first) within its collection cluster. Pretty URLs only (/articles/slug — no .html hrefs, avoids split link equity). No Keyword labels in public HTML (keyword lives in <title>, <h1> and slug only). -->
+  <!-- ARTICLE-INDEX:START — the article builder injects one entry per published article here (newest first) within its collection cluster. Pretty URLs only (/articles/slug — no .html hrefs, avoids split link equity). No Keyword labels in public HTML (keyword lives in <title>, <h1> and slug only). Cluster sections carry data-cluster for the filter pills (publish.js inserts after the section's p.sub); #azList is kept alphabetically sorted by title. -->
+  <section class="cluster" data-cluster="migrations">
   <h2 id="migrations">Tool migrations &amp; comparisons</h2>
   <p class="sub" style="font-size:15px">Leaving a cloud manager, or choosing what to keep. Each guide owns one migration question — pick yours, then follow the series links inside.</p>
     <div class="card">
@@ -206,6 +222,8 @@ footer .fl a:hover{color:var(--ink)}
       <p class="micro">Published 2026-12-03 · 8-minute read · Visual-learner setup</p>
       <p>Zotero is a database; visual learners need a map. Compare spatial tools honestly — and keep Zotero for the bibliography.</p>
     </div>
+  </section>
+  <section class="cluster" data-cluster="offline-security">
   <h2 id="offline-security">Offline &amp; security workflows</h2>
   <p class="sub" style="font-size:15px">Running the library itself with no cloud. Privacy, filing at scale, and spatial mapping are three different jobs — each guide below owns exactly one.</p>
     <div class="card">
@@ -226,9 +244,10 @@ footer .fl a:hover{color:var(--ink)}
       <p class="micro">Published 2026-11-26 · 6-minute read · Filing system at scale</p>
       <p>One inbox, stable filenames, a small tag vocabulary, full-text search with OCR, and real backups — the offline PDF system that keeps thousands of papers findable.</p>
     </div>
+  </section>
+  <section class="cluster" data-cluster="doctoral">
   <h2 id="doctoral">Academic &amp; doctoral systems</h2>
   <p class="sub" style="font-size:15px">Thesis-scale workflows: the doctoral literature-review system and the plain-text BibTeX workflow that feeds it.</p>
-  <div id="articleIndex">
     <div class="card">
       <span class="tag">Academic &amp; doctoral systems</span>
       <h3><a href="/articles/offline-reference-manager-doctoral-students">Offline Reference Managers for Doctoral Students: Top Picks</a></h3>
@@ -241,7 +260,20 @@ footer .fl a:hover{color:var(--ink)}
       <p class="micro">Published 2026-11-27 · 6-minute read · BibTeX &amp; LaTeX workflow</p>
       <p>A complete local-first BibTeX workflow: portable editors, local PDFs tethered to entries, visual linking, and backups that outlive any app. No cloud account needed.</p>
     </div>
-  </div>
+  </section>
+
+  <h2 id="az">All guides A–Z</h2>
+  <p class="sub" style="font-size:15px">Every guide on one shelf, alphabetically. The pills above filter by category instead.</p>
+  <ul id="azList">
+    <li data-t="best local pdf manager with visual linking for windows"><a href="/articles/local-pdf-manager-visual-linking">Best Local PDF Manager with Visual Linking for Windows</a></li>
+    <li data-t="how to manage bibtex files offline on windows"><a href="/articles/manage-bibtex-files-offline-windows">How to Manage BibTeX Files Offline on Windows</a></li>
+    <li data-t="local alternative to cloud document managers: reclaim data"><a href="/articles/local-alternative-cloud-document-managers">Local Alternative to Cloud Document Managers: Reclaim Data</a></li>
+    <li data-t="mendeley alternatives that work offline: a migration guide"><a href="/articles/mendeley-alternatives-offline">Mendeley Alternatives That Work Offline: A Migration Guide</a></li>
+    <li data-t="offline pdf organizer for researchers who hate filing"><a href="/articles/offline-pdf-organizer">Offline PDF Organizer for Researchers Who Hate Filing</a></li>
+    <li data-t="offline reference managers for doctoral students: top picks"><a href="/articles/offline-reference-manager-doctoral-students">Offline Reference Managers for Doctoral Students: Top Picks</a></li>
+    <li data-t="secure local pdf management software for researchers"><a href="/articles/secure-local-pdf-management">Secure Local PDF Management Software for Researchers</a></li>
+    <li data-t="zotero alternatives for visual learners: best spatial tools"><a href="/articles/zotero-alternatives-visual-learners">Zotero Alternatives for Visual Learners: Best Spatial Tools</a></li>
+  </ul>
   <!-- ARTICLE-INDEX:END -->
 
   <h2>What we cover</h2>
@@ -292,6 +324,40 @@ footer .fl a:hover{color:var(--ink)}
     var t=document.getElementById(id.slice(1));
     if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
   });
+  // Category pills: filter cluster sections (progressive enhancement — no-JS shows everything).
+  (function(){
+    var pills=Array.prototype.slice.call(document.querySelectorAll('#catPills .tab'));
+    if(!pills.length)return;
+    var secs=Array.prototype.slice.call(document.querySelectorAll('section.cluster'));
+    function show(key){
+      pills.forEach(function(p){
+        var on=p.getAttribute('data-filter')===key;
+        p.classList.toggle('on',on);
+        p.setAttribute('aria-pressed',on?'true':'false');
+      });
+      secs.forEach(function(s){s.hidden=(key!=='all'&&s.getAttribute('data-cluster')!==key);});
+    }
+    pills.forEach(function(p){p.addEventListener('click',function(){show(p.getAttribute('data-filter'));});});
+    // A–Z shelf: rebuild sorted from the cards, so publisher-added guides slot
+    // in alphabetically even if the static list below ever drifts (no-JS keeps it).
+    var az=document.getElementById('azList');
+    if(az){
+      var rows=Array.prototype.slice.call(document.querySelectorAll('section.cluster .card h3 a')).map(function(a){
+        return {t:a.textContent.replace(/\s+/g,' ').trim(),h:a.getAttribute('href')};
+      }).filter(function(r,i,arr){return arr.findIndex(function(x){return x.t.toLowerCase()===r.t.toLowerCase();})===i;});
+      rows.sort(function(a,b){return a.t.toLowerCase()<b.t.toLowerCase()?-1:1;});
+      az.innerHTML='';
+      rows.forEach(function(r){
+        var li=document.createElement('li');
+        li.setAttribute('data-t',r.t.toLowerCase());
+        var link=document.createElement('a');
+        link.setAttribute('href',r.h);
+        link.textContent=r.t;
+        li.appendChild(link);
+        az.appendChild(li);
+      });
+    }
+  })();
   // Sealed-preview page routing (see index.html): asks the opener for the page
   // via postMessage relay when running as about:srcdoc; native navigation
   // wins on the live site.
