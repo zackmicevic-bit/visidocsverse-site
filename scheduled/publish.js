@@ -35,14 +35,29 @@ if (/__PUBLISH_DATE__/.test(page)) fail('date placeholder survived in ' + due.sl
 if (/<meta name="robots" content="noindex">/.test(page)) fail('noindex survived in ' + due.slug);
 fs.writeFileSync(articlePath, page);
 
-// 2. Hub index: insert newest-first card right after the START marker.
+// Cluster + series descriptor per slug (no Keyword labels in public HTML —
+// the keyword lives in <title>, <h1> and the slug only, per editorial policy).
+const CLUSTERS = {
+  'mendeley-alternatives-offline': ['Tool migrations &amp; comparisons', 'Migration off Mendeley'],
+  'zotero-alternatives-visual-learners': ['Tool migrations &amp; comparisons', 'Visual-learner setup'],
+  'local-alternative-cloud-document-managers': ['Tool migrations &amp; comparisons', 'Ownership &amp; architecture'],
+  'secure-local-pdf-management': ['Offline &amp; security workflows', 'Privacy &amp; threat model'],
+  'offline-pdf-organizer': ['Offline &amp; security workflows', 'Filing system at scale'],
+  'local-pdf-manager-visual-linking': ['Offline &amp; security workflows', 'Spatial &amp; visual mapping'],
+  'offline-reference-manager-doctoral-students': ['Academic &amp; doctoral systems', 'Doctoral literature review'],
+  'manage-bibtex-files-offline-windows': ['Academic &amp; doctoral systems', 'BibTeX &amp; LaTeX workflow'],
+  'organize-literature-review-offline': ['Academic &amp; doctoral systems', 'Literature review system'],
+  'track-document-views-offline': ['Offline &amp; security workflows', 'Private reading history'],
+};
 const hubPath = path.join(ROOT, 'articles.html');
 const hub = fs.readFileSync(hubPath, 'utf8');
+// 2. Hub index: insert newest-first card at the top of its collection cluster.
+const cluster = CLUSTERS[due.slug] || ['Research guides', due.keyword];
 const card = [
   '    <div class="card">',
-  '      <span class="tag">Research guides</span>',
+  '      <span class="tag">' + cluster[0] + '</span>',
   '      <h3><a href="/articles/' + due.slug + '">' + due.title + '</a></h3>',
-  '      <p class="micro">Published ' + due.date + ' · ' + due.minutes + '-minute read · Keyword: ' + due.keyword + '</p>',
+  '      <p class="micro">Published ' + due.date + ' · ' + due.minutes + '-minute read · ' + cluster[1] + '</p>',
   '      <p>' + due.blurb + '</p>',
   '    </div>'
 ].join('\n');
@@ -50,7 +65,21 @@ const marker = '<!-- ARTICLE-INDEX:START';
 const mi = hub.indexOf(marker);
 if (mi < 0) fail('hub marker missing in articles.html');
 const lineEnd = hub.indexOf('\n', mi);
-const hub2 = hub.slice(0, lineEnd + 1) + card + '\n' + hub.slice(lineEnd + 1);
+// Insert at the top of the matching collection cluster so each cluster stays newest-first.
+const clusterHead = {
+  'Tool migrations &amp; comparisons': '<h2 id="migrations">',
+  'Offline &amp; security workflows': '<h2 id="offline-security">',
+  'Academic &amp; doctoral systems': '<h2 id="doctoral">',
+}[cluster[0]];
+let insertAt = lineEnd + 1;
+if (clusterHead) {
+  const hi = hub.indexOf(clusterHead);
+  if (hi >= 0) {
+    const subClose = hub.indexOf('</p>', hi);
+    insertAt = (subClose >= 0 ? subClose + '</p>'.length + 1 : hub.indexOf('\n', hi) + 1);
+  }
+}
+const hub2 = hub.slice(0, insertAt) + card + '\n' + hub.slice(insertAt);
 if (hub2.includes('/articles/' + due.slug + '.html')) fail('hub must use pretty URLs (no .html)');
 fs.writeFileSync(hubPath, hub2);
 
@@ -67,13 +96,21 @@ sm = sm.replace(
 );
 fs.writeFileSync(smPath, sm);
 
-// 4. llms.txt: append inventory line before the parenthetical note.
+// 4. llms.txt: file under its topic cluster (newest first).
 const llPath = path.join(ROOT, 'llms.txt');
 let ll = fs.readFileSync(llPath, 'utf8');
 const llLine = '- ' + due.title + ' :: https://visidocsverse.com/articles/' + due.slug + ' :: ' + due.meta + '\n';
-const llMark = '- (New articles append here as: Title :: URL :: meta description.)';
-if (!ll.includes(llMark)) fail('llms marker missing');
-ll = ll.replace(llMark, llLine + llMark);
+const llHead = {
+  'Tool migrations &amp; comparisons': '### Tool Migrations',
+  'Offline &amp; security workflows': '### Offline & Security Workflows',
+  'Academic &amp; doctoral systems': '### Academic & Doctoral Systems',
+}[cluster[0]];
+if (!llHead) fail('no llms cluster for ' + due.slug);
+const hi = ll.indexOf(llHead);
+if (hi < 0) fail('llms cluster header missing: ' + llHead);
+const nlEnd = ll.indexOf('\n', hi);
+if (nlEnd < 0) fail('llms cluster header has no newline: ' + llHead);
+ll = ll.slice(0, nlEnd + 1) + '\n' + llLine + ll.slice(nlEnd + 1);
 fs.writeFileSync(llPath, ll);
 
 // 5. file-list.json: register the new article file.

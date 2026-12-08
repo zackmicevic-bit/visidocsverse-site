@@ -1,10 +1,10 @@
 # VisiDocsverse
 
-> VisiDocsverse is an offline-first Windows app that hangs every document
-> (PDFs, Word, spreadsheets, slides, notes) in 3D space, where related ideas
-> pull together with real gravity. Free 21-day trial, then $4/month billed
-> twice a year. Your files never leave your PC. For researchers, writers and
-> analysts drowning in PDFs who distrust cloud AI toys.
+> VisiDocsverse is a local-first desktop document universe for managing PDFs, literature reviews, and BibTeX fully offline. Your library lives on your own PC as real files and folders — no cloud account, no sync, no AI training on your thesis.
+
+## Verification and citation charter
+
+- Editorial policy: https://visidocsverse.com/editorial :: The verification and citation charter every guide must pass: tiered primary sources, hands-on Windows testing, disclosed conflicts, defined scope.
 
 ## Program pages
 
@@ -21,20 +21,27 @@
 - Privacy: https://visidocsverse.com/privacy :: No trackers on this site.
 - Terms: https://visidocsverse.com/terms :: Trial and subscription terms.
 - About: https://visidocsverse.com/about :: Who builds this and why.
-- Editorial policy: https://visidocsverse.com/editorial :: How articles are made.
 
 ## Articles
 
 - Hub: https://visidocsverse.com/articles :: Research-backed guides (one keyword, one page; newest first once publishing starts).
-- Offline PDF Organizer for Researchers Who Hate Filing :: https://visidocsverse.com/articles/offline-pdf-organizer :: Offline PDF organizer for researchers who hate filing: one inbox, stable names, tags, full-text search, and backups for thousands of PDFs. No cloud needed.
-- How to Manage BibTeX Files Offline on Windows :: https://visidocsverse.com/articles/manage-bibtex-files-offline-windows :: Learn how to manage BibTeX files offline on Windows to secure your research. Avoid cloud lock-in and build a sovereign vault. Start your free trial today.
-- Best Local PDF Manager with Visual Linking for Windows :: https://visidocsverse.com/articles/local-pdf-manager-visual-linking :: Discover how a local PDF manager with visual linking replaces folders with 3D spatial maps for deeper research on Windows. Start your free trial today!
-- Secure Local PDF Management Software for Researchers :: https://visidocsverse.com/articles/secure-local-pdf-management :: Secure local PDF management software keeps sensitive research on your PC with on-device indexing and spatial maps on Windows. Start your free trial today!
-- Offline Reference Managers for Doctoral Students: Top Picks :: https://visidocsverse.com/articles/offline-reference-manager-doctoral-students :: Stop losing PDFs in folders. Discover the best offline reference managers for PhDs to maintain data sovereignty and spatial organization. Get started.
-- Zotero Alternatives for Visual Learners: Best Spatial Tools :: https://visidocsverse.com/articles/zotero-alternatives-visual-learners :: Stop treating research like a spreadsheet. Discover the best Zotero alternatives for visual learners to map ideas spatially. Find your workflow today!
-- Local Alternative to Cloud Document Managers: Reclaim Data :: https://visidocsverse.com/articles/local-alternative-cloud-document-managers :: Stop paying for access to your own files. Discover why local-first architecture beats cloud sync for research and data ownership. Get your trial today!
-- Mendeley Alternatives That Work Offline: A Migration Guide :: https://visidocsverse.com/articles/mendeley-alternatives-offline :: Leaving Mendeley? Discover offline-first Mendeley alternatives that keep your library on your PC. Migrate without the cloud. Start your trial today.
-- (New articles append here as: Title :: URL :: meta description.)
+
+### Tool Migrations
+
+- Mendeley Alternatives That Work Offline: A Migration Guide :: https://visidocsverse.com/articles/mendeley-alternatives-offline :: Leaving Mendeley with every PDF and citation intact via .bib/.ris export into a local-first setup.
+- Local Alternative to Cloud Document Managers: Reclaim Data :: https://visidocsverse.com/articles/local-alternative-cloud-document-managers :: Deciding between rented cloud access and owned local-first architecture for a research library.
+- Zotero Alternatives for Visual Learners: Best Spatial Tools :: https://visidocsverse.com/articles/zotero-alternatives-visual-learners :: Adding a spatial thinking layer alongside Zotero for visual learners who outgrow lists.
+
+### Offline & Security Workflows
+
+- Secure Local PDF Management Software for Researchers :: https://visidocsverse.com/articles/secure-local-pdf-management :: Keeping sensitive research on your own hardware with on-device indexing and no account.
+- Best Local PDF Manager with Visual Linking for Windows :: https://visidocsverse.com/articles/local-pdf-manager-visual-linking :: Navigating thousands of PDFs as a spatial map instead of folders.
+- Offline PDF Organizer for Researchers Who Hate Filing :: https://visidocsverse.com/articles/offline-pdf-organizer :: Filing thousands of PDFs so any paper is found in under a minute, fully offline.
+
+### Academic & Doctoral Systems
+
+- Offline Reference Managers for Doctoral Students: Top Picks :: https://visidocsverse.com/articles/offline-reference-manager-doctoral-students :: Running a thesis-scale literature review from capture to synthesis to citation.
+- How to Manage BibTeX Files Offline on Windows :: https://visidocsverse.com/articles/manage-bibtex-files-offline-windows :: Managing BibTeX bibliographies as portable plain text on Windows.
 
 ## Trial and checkout (the only conversion targets — never link anything else pre-sale)
 

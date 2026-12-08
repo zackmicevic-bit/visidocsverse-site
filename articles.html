@@ -162,6 +162,9 @@ footer .fl a:hover{color:var(--ink)}
 .backlink{display:inline-block;margin-top:8px}
 </style>
 
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://visidocsverse.com/articles","name":"Articles — research-backed guides to taming document chaos","description":"Research-backed guides for researchers, writers and analysts: offline document management, PDF library workflows, literature reviews and honest comparisons.","url":"https://visidocsverse.com/articles","isPartOf":{"@type":"WebSite","name":"VisiDocsverse","url":"https://visidocsverse.com/"},"about":["offline document management","PDF library workflows","literature reviews","reference management","BibTeX"]}],"mainEntity":{"@type":"ItemList","name":"VisiDocsverse article library","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://visidocsverse.com/articles/mendeley-alternatives-offline","name":"Mendeley Alternatives That Work Offline: A Migration Guide"},{"@type":"ListItem","position":2,"url":"https://visidocsverse.com/articles/local-alternative-cloud-document-managers","name":"Local Alternative to Cloud Document Managers: Reclaim Data"},{"@type":"ListItem","position":3,"url":"https://visidocsverse.com/articles/zotero-alternatives-visual-learners","name":"Zotero Alternatives for Visual Learners: Best Spatial Tools"},{"@type":"ListItem","position":4,"url":"https://visidocsverse.com/articles/offline-reference-manager-doctoral-students","name":"Offline Reference Managers for Doctoral Students: Top Picks"},{"@type":"ListItem","position":5,"url":"https://visidocsverse.com/articles/secure-local-pdf-management","name":"Secure Local PDF Management Software for Researchers"},{"@type":"ListItem","position":6,"url":"https://visidocsverse.com/articles/local-pdf-manager-visual-linking","name":"Best Local PDF Manager with Visual Linking for Windows"},{"@type":"ListItem","position":7,"url":"https://visidocsverse.com/articles/manage-bibtex-files-offline-windows","name":"How to Manage BibTeX Files Offline on Windows"},{"@type":"ListItem","position":8,"url":"https://visidocsverse.com/articles/offline-pdf-organizer","name":"Offline PDF Organizer for Researchers Who Hate Filing"}]}}
+</script>
 </head>
 <body>
 <nav class="nav"><div class="wrap nav-in">
@@ -182,55 +185,61 @@ footer .fl a:hover{color:var(--ink)}
   <p>Every article here answers one specific question researchers, writers and analysts actually search when their folders stop working: how to organize thousands of PDFs offline, how to run a literature review without drowning, which note-taking setup survives contact with a real thesis. One keyword, one page, no filler. Read <a href="/editorial">how every article is made</a>.</p>
 
   <h2>Latest articles</h2>
-  <!-- ARTICLE-INDEX:START — the article builder injects one entry per published article here (newest first). Pretty URLs only (/articles/slug — no .html hrefs, avoids split link equity). Keep the empty-state paragraph until the first article ships. -->
+  <!-- ARTICLE-INDEX:START — the article builder injects one entry per published article here (newest first) within its collection cluster. Pretty URLs only (/articles/slug — no .html hrefs, avoids split link equity). No Keyword labels in public HTML (keyword lives in <title>, <h1> and slug only). -->
+  <h2 id="migrations">Tool migrations &amp; comparisons</h2>
+  <p class="sub" style="font-size:15px">Leaving a cloud manager, or choosing what to keep. Each guide owns one migration question — pick yours, then follow the series links inside.</p>
     <div class="card">
-      <span class="tag">Research guides</span>
+      <span class="tag">Tool migrations &amp; comparisons</span>
       <h3><a href="/articles/mendeley-alternatives-offline">Mendeley Alternatives That Work Offline: A Migration Guide</a></h3>
-      <p class="micro">Published 2026-12-07 · 7-minute read · Keyword: mendeley alternative offline</p>
+      <p class="micro">Published 2026-12-07 · 7-minute read · Migration off Mendeley</p>
       <p>Mendeley keeps your library in its cloud. Move to offline-first tools and keep every PDF and citation on your own PC.</p>
     </div>
-            <div class="card">
-      <span class="tag">Research guides</span>
+    <div class="card">
+      <span class="tag">Tool migrations &amp; comparisons</span>
       <h3><a href="/articles/local-alternative-cloud-document-managers">Local Alternative to Cloud Document Managers: Reclaim Data</a></h3>
-      <p class="micro">Published 2026-12-04 · 7-minute read · Keyword: local alternative to cloud document managers</p>
+      <p class="micro">Published 2026-12-04 · 7-minute read · Ownership &amp; architecture</p>
       <p>Offline mode is a leash, not freedom. Move from rented cloud access to owned local-first research.</p>
     </div>
     <div class="card">
-      <span class="tag">Research guides</span>
+      <span class="tag">Tool migrations &amp; comparisons</span>
       <h3><a href="/articles/zotero-alternatives-visual-learners">Zotero Alternatives for Visual Learners: Best Spatial Tools</a></h3>
-      <p class="micro">Published 2026-12-03 · 8-minute read · Keyword: zotero alternatives for visual learners</p>
+      <p class="micro">Published 2026-12-03 · 8-minute read · Visual-learner setup</p>
       <p>Zotero is a database; visual learners need a map. Compare spatial tools honestly — and keep Zotero for the bibliography.</p>
     </div>
+  <h2 id="offline-security">Offline &amp; security workflows</h2>
+  <p class="sub" style="font-size:15px">Running the library itself with no cloud. Privacy, filing at scale, and spatial mapping are three different jobs — each guide below owns exactly one.</p>
     <div class="card">
-      <span class="tag">Research guides</span>
-      <h3><a href="/articles/offline-reference-manager-doctoral-students">Offline Reference Managers for Doctoral Students: Top Picks</a></h3>
-      <p class="micro">Published 2026-12-02 · 7-minute read · Keyword: offline reference manager for doctoral students</p>
-      <p>Zotero for the bibliography, a spatial map for the thinking. The honest dual-tool setup for doctoral research.</p>
-    </div>
-    <div class="card">
-      <span class="tag">Research guides</span>
+      <span class="tag">Offline &amp; security workflows</span>
       <h3><a href="/articles/secure-local-pdf-management">Secure Local PDF Management Software for Researchers</a></h3>
-      <p class="micro">Published 2026-12-01 · 7-minute read · Keyword: secure local PDF management software</p>
+      <p class="micro">Published 2026-12-01 · 7-minute read · Privacy &amp; threat model</p>
       <p>Cloud storage is a rental locker with a master key. Keep sensitive research on your own hardware, navigable by meaning.</p>
     </div>
     <div class="card">
-      <span class="tag">Research guides</span>
+      <span class="tag">Offline &amp; security workflows</span>
       <h3><a href="/articles/local-pdf-manager-visual-linking">Best Local PDF Manager with Visual Linking for Windows</a></h3>
-      <p class="micro">Published 2026-11-30 · 7-minute read · Keyword: local PDF manager with visual linking</p>
+      <p class="micro">Published 2026-11-30 · 7-minute read · Spatial &amp; visual mapping</p>
       <p>Folders list files. Visual linking maps ideas. A local-first guide to managing thousands of PDFs as a navigable universe.</p>
     </div>
+    <div class="card">
+      <span class="tag">Offline &amp; security workflows</span>
+      <h3><a href="/articles/offline-pdf-organizer">Offline PDF Organizer for Researchers Who Hate Filing</a></h3>
+      <p class="micro">Published 2026-11-26 · 6-minute read · Filing system at scale</p>
+      <p>One inbox, stable filenames, a small tag vocabulary, full-text search with OCR, and real backups — the offline PDF system that keeps thousands of papers findable.</p>
+    </div>
+  <h2 id="doctoral">Academic &amp; doctoral systems</h2>
+  <p class="sub" style="font-size:15px">Thesis-scale workflows: the doctoral literature-review system and the plain-text BibTeX workflow that feeds it.</p>
   <div id="articleIndex">
     <div class="card">
-      <span class="tag">Research guides</span>
-      <h3><a href="/articles/manage-bibtex-files-offline-windows">How to Manage BibTeX Files Offline on Windows</a></h3>
-      <p class="micro">Published 2026-11-27 · 6-minute read · Keyword: manage BibTeX files offline Windows</p>
-      <p>A complete local-first BibTeX workflow: portable editors, local PDFs tethered to entries, visual linking, and backups that outlive any app. No cloud account needed.</p>
+      <span class="tag">Academic &amp; doctoral systems</span>
+      <h3><a href="/articles/offline-reference-manager-doctoral-students">Offline Reference Managers for Doctoral Students: Top Picks</a></h3>
+      <p class="micro">Published 2026-12-02 · 7-minute read · Doctoral literature review</p>
+      <p>Zotero for the bibliography, a spatial map for the thinking. The honest dual-tool setup for doctoral research.</p>
     </div>
     <div class="card">
-      <span class="tag">Research guides</span>
-      <h3><a href="/articles/offline-pdf-organizer">Offline PDF Organizer for Researchers Who Hate Filing</a></h3>
-      <p class="micro">Published 2026-11-26 · 6-minute read · Keyword: offline PDF organizer</p>
-      <p>One inbox, stable filenames, a small tag vocabulary, full-text search with OCR, and real backups — the offline PDF system that keeps thousands of papers findable.</p>
+      <span class="tag">Academic &amp; doctoral systems</span>
+      <h3><a href="/articles/manage-bibtex-files-offline-windows">How to Manage BibTeX Files Offline on Windows</a></h3>
+      <p class="micro">Published 2026-11-27 · 6-minute read · BibTeX &amp; LaTeX workflow</p>
+      <p>A complete local-first BibTeX workflow: portable editors, local PDFs tethered to entries, visual linking, and backups that outlive any app. No cloud account needed.</p>
     </div>
   </div>
   <!-- ARTICLE-INDEX:END -->
@@ -244,8 +253,18 @@ footer .fl a:hover{color:var(--ink)}
     <li><b style="color:var(--ink)">Research methods:</b> citation hygiene, digital preservation, and keeping your archive readable for decades.</li>
   </ul>
 
+  <h2>How the guides fit together</h2>
+  <p>Four questions look alike in search results but need different answers, so each guide below owns exactly one intent and links to its siblings as a series instead of competing with them:</p>
+  <ul>
+    <li><b style="color:var(--ink)">Ownership &amp; architecture:</b> <a href="/articles/local-alternative-cloud-document-managers">Local Alternative to Cloud Document Managers</a> — rented access vs. owned local-first software.</li>
+    <li><b style="color:var(--ink)">Privacy &amp; threat model:</b> <a href="/articles/secure-local-pdf-management">Secure Local PDF Management</a> — sensitive-data handling, on-device indexing, no account.</li>
+    <li><b style="color:var(--ink)">Spatial &amp; visual mapping:</b> <a href="/articles/local-pdf-manager-visual-linking">Local PDF Manager with Visual Linking</a> — replacing folders with a navigable map of ideas.</li>
+    <li><b style="color:var(--ink)">Filing at scale:</b> <a href="/articles/offline-pdf-organizer">Offline PDF Organizer</a> — inbox, naming, tags, search and backups for thousands of PDFs.</li>
+  </ul>
+  <p>Migration paths (<a href="/articles/mendeley-alternatives-offline">off Mendeley</a>, <a href="/articles/zotero-alternatives-visual-learners">visual Zotero setups</a>), the <a href="/articles/offline-reference-manager-doctoral-students">doctoral review system</a> and the <a href="/articles/manage-bibtex-files-offline-windows">BibTeX workflow</a> build on those four without repeating them.</p>
+
   <h2>How every article is made</h2>
-  <p>Keyword first, SERP checked, skipped if the top results are unbeatable. Real citations with verifiable URLs only — never invented. Answer-first structure, key takeaways up top, FAQ at the bottom. The full standard lives on the <a href="/editorial">editorial policy page</a>.</p>
+  <p>One question per page, SERP checked and skipped when the top results are unbeatable. Primary sources only — peer-reviewed HCI/PIM research, ISO/Library of Congress standards, or official software documentation — every link opened and verified before publication. Answer-first structure, key takeaways up top, concrete local workflows with reproducible file structures, FAQ at the bottom. The full verification standard lives on the <a href="/editorial">editorial policy page</a>.</p>
 
   <div class="ctabox">
     <div class="eyebrow">Stop filing. Start flying.</div>

@@ -4,17 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editorial policy — how VisiDocsverse articles are made | VisiDocsverse</title>
-<meta name="description" content="How VisiDocsverse articles are chosen, researched and checked: one keyword per page, SERP-checked or skipped, real citations only, answer-first, corrections welcome.">
+<meta name="description" content="How VisiDocsverse articles are chosen, researched and checked: tiered primary sources, hands-on Windows testing, disclosed conflicts, defined scope.">
 <meta property="og:title" content="Editorial policy — VisiDocsverse">
 <meta property="og:url" content="https://visidocsverse.com/editorial">
 <meta property="og:image" content="https://user.uploads.dev/file/1004514d8f2c3f732617b46fa0b06702.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="One keyword, one page. SERP-checked or skipped. Real citations only.">
+<meta property="og:description" content="Tiered primary sources. Hands-on testing. Disclosed conflicts. Defined scope.">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://visidocsverse.com/editorial">
 <link rel="alternate" hreflang="en" href="https://visidocsverse.com/editorial">
 <link rel="alternate" hreflang="x-default" href="https://visidocsverse.com/editorial">
 <link rel="icon" href="https://user.uploads.dev/file/d3fafab83015367c8e11dd9ec7d31a41.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://visidocsverse.com/editorial","name":"Editorial policy — how VisiDocsverse articles are made","description":"How VisiDocsverse articles are chosen, researched and checked: tiered primary sources, hands-on Windows testing, disclosed conflicts, defined scope.","url":"https://visidocsverse.com/editorial","about":{"@id":"https://visidocsverse.com/#org"},"datePublished":"2026-11-26","dateModified":"2026-12-08"},{"@type":"Organization","@id":"https://visidocsverse.com/#org","name":"VisiDocsverse","url":"https://visidocsverse.com/","publishingPrinciples":"https://visidocsverse.com/editorial"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://visidocsverse.com/"},{"@type":"ListItem","position":2,"name":"Editorial policy","item":"https://visidocsverse.com/editorial"}]}]}
+</script>
 <style>
 :root{
   --bg:#0a0e16; --bg2:#0e1422; --panel:#121a2b; --panel2:#16203280;
@@ -188,19 +191,38 @@ footer .fl a:hover{color:var(--ink)}
   <p>Before writing, we check what already ranks on page one for the keyword. The draft must beat it — covering what top results cover, plus the gap they miss. If page one is excellent and unbeatable, we skip the keyword and take the next one. No thin filler, ever.</p>
 
   <h2>Real citations only</h2>
-  <p>External claims cite real sources with verbatim URLs the author is certain exist: peer-reviewed scholarship (DOI, arXiv, JSTOR, Nature, Science), HCI and visualization research (ACM, IEEE), research standards bodies (NIH, APA), digital preservation (Library of Congress), and web and cryptography standards (W3C, NIST). Our public promise: minimum two authoritative citations per article, typically three or more on core-topic guides — each article cites exactly as many sources as its claims require, no upper limit. Secondary write-ups, forum lore and marketing pages are never cited as evidence. No sponsored placements, no guest posts, no invented experts. Every performance claim is tied to a References entry; every link is opened and verified before publishing and re-checked on each update. Fewer real citations always beat fabricated ones — any URL that cannot be verified is dropped, and invented URLs are a hard fail.</p>
+  <p>External claims cite real sources with verbatim URLs the author is certain exist. Our public promise: at least two verified primary sources per article — and at least one source tied directly to every factual, statistical, or performance claim. An article making four distinct claims (say, spatial memory, local-first ownership, PDF/A longevity, and BibTeX portability) carries at least four matching sources; there is no upper limit. Secondary write-ups, forum lore and marketing pages are never cited as evidence. No sponsored placements, no guest posts, no invented experts. Fewer real citations always beat fabricated ones — any URL that cannot be verified is dropped, and invented URLs are a hard fail.</p>
+  <p>External citation URLs and internal links are checked as live and resolving before publication and re-checked on every update — the realistic, repeatable version of "verified," applied to every reference.</p>
+  <p>Sources fall into three tiers, in order of preference:</p>
+  <ul>
+    <li><b style="color:var(--ink)">Tier 1 — Primary peer-reviewed &amp; preprint research:</b> ACM, IEEE, DOI-indexed journals, arXiv, JSTOR, Nature, Science.</li>
+    <li><b style="color:var(--ink)">Tier 2 — Standards &amp; institutional bodies:</b> Library of Congress (<a href="https://www.loc.gov/preservation/resources/rfs/" target="_blank" rel="noopener">Recommended Formats Statement</a>), <a href="https://www.archives.gov/preservation" target="_blank" rel="noopener">NARA</a>, W3C, <a href="https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final" target="_blank" rel="noopener">NIST</a>, APA, NIH, and <a href="https://prisma-statement.org/" target="_blank" rel="noopener">PRISMA</a>/<a href="https://training.cochrane.org/handbook" target="_blank" rel="noopener">Cochrane</a> where applicable.</li>
+    <li><b style="color:var(--ink)">Tier 3 — Primary software &amp; protocol documentation:</b> official docs and open specifications (e.g. <a href="https://www.zotero.org/support/" target="_blank" rel="noopener">Zotero docs</a>, <a href="https://www.mendeley.com/guides/mendeley-reference-manager" target="_blank" rel="noopener">Mendeley guides</a>, <a href="https://tug.org/bibtex/" target="_blank" rel="noopener">TUG BibTeX</a>, <a href="https://www.crossref.org/" target="_blank" rel="noopener">Crossref</a>) — never blog roundups, forum threads, or vendor marketing claims.</li>
+  </ul>
+
+  <h2>Primary sources only</h2>
+  <p>What counts as evidence: a peer-reviewed ACM/IEEE/CHI paper (linked by DOI), an ISO/Library of Congress/NARA standard, or the official documentation or terms of the software being compared. What never counts: productivity listicles, forum anecdotes, affiliate roundups, or a competitor's marketing page describing its own superiority. Comparison tables pair every product claim with its primary document — Mendeley behavior with the Mendeley guides, Zotero behavior with the Zotero storage docs — alongside one or two HCI/PIM papers that explain <i>why</i> the difference matters. A draft that cannot clear this bar does not get a thinner references section; it does not ship.</p>
+
+  <h2>Hands-on testing protocol</h2>
+  <p>Every workflow an article recommends was run on real Windows hardware before publication: BibTeX and RIS exports opened in a text editor and re-imported with attached PDFs intact, OCR indexing verified on scanned PDFs, airplane-mode sessions proving search/reading/export work with no network, multi-thousand-PDF footprint notes (roughly 5,000 born-digital PDFs, ≈12&nbsp;GB, on a 16&nbsp;GB laptop — index size, RAM budget, quote-to-paper time), and backup restores where a random file is recovered from each copy to prove the copies are real. Numbers are reported as observed ranges on stated hardware, never as lab-grade benchmarks. Anything untested is labeled as untested — or cut.</p>
+
+  <h2 id="conflict">Conflict-of-interest disclosure</h2>
+  <p>VisiDocsverse publishes comparison guides (including Zotero and Mendeley alternatives) as the maker of VisiDocsverse — assume that interest colors our framing, and read us accordingly. Our rule for handling it: recommend free open-source tools alongside VisiDocsverse where they do the job best. Zotero stays our explicit recommendation for bibliography capture and cite-while-you-write; VisiDocsverse is positioned as the reading-and-synthesis layer around the same local files, never as a mandatory replacement. No comparison is sold, no placement is paid, and no guest post will ever appear here. When a free tool beats us on a task, the article says so.</p>
 
   <h2>Answer first, no filler</h2>
   <p>Direct answer in the first sentences, key takeaways right after the intro, one idea per paragraph, a FAQ of real reader questions at the end. Cut repetition. Every sentence complete — model cutoffs get re-run, never shipped.</p>
 
   <h2>Authorship</h2>
-  <p>Articles are written by the VisiDocsverse team with a three-stage pipeline — researcher (brief), writer (draft), optimizer (QA edit) — and every internal link points at a real page on this site, every download or signup call-to-action at our public checkout or the public trial page. Nothing gated, nothing invented.</p>
+  <p>Articles are written by the VisiDocsverse team with a three-stage pipeline — researcher (brief), writer (draft), optimizer (QA edit) — and every internal link points at a real page on this site, every download or signup call-to-action at our public checkout or the public trial page. Nothing gated, nothing invented. Product-side, every recommended workflow is verified hands-on on Windows before it ships: actual file handling, real BibTeX/RIS export behavior, OCR indexing, and airplane-mode checks. Where a comparison touches our own product, the <a href="#conflict">conflict-of-interest disclosure below</a> applies — including when VisiDocsverse is tested alongside alternatives like Zotero or Mendeley.</p>
 
   <h2>Corrections</h2>
   <p>Found an error? Tell us through the <a href="/#contact">contact section on the homepage</a> — verified corrections are fixed in the article and noted with a revision date. Revised articles carry an update note in the byline — "Updated [date]: [what changed]" — and the sitemap's lastmod moves to the revision date so search engines recrawl the fresh version.</p>
 
   <h2>Cadence</h2>
   <p>At most one article per day, staged ahead and shipped slowly. The queue head is always next — never cherry-picked.</p>
+
+  <h2>Scope &amp; limitations</h2>
+  <p>These guides cover personal knowledge management, local file organization, and research workflows. They are not legal-compliance advice, certified records-management audits, or medical/clinical guidance — researchers storing sensitive, legal, or academic records locally should confirm their obligations with qualified professionals. Hardware and performance notes describe tested environments and observed workflows, not universal guarantees across every machine configuration.</p>
 
   <div class="ctabox">
     <div class="eyebrow">Stop filing. Start flying.</div>
