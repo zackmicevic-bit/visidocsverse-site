@@ -40,6 +40,8 @@
 
 ### Academic & Doctoral Systems
 
+- Organize Literature Review Offline: Avoid the Folder Trap :: https://visidocsverse.com/articles/organize-literature-review-offline :: Organize your literature review offline with spatial mapping to find research gaps faster. Stop losing citations in folders. Start your 21-day trial today.
+
 - Offline Reference Managers for Doctoral Students: Top Picks :: https://visidocsverse.com/articles/offline-reference-manager-doctoral-students :: Running a thesis-scale literature review from capture to synthesis to citation.
 - How to Manage BibTeX Files Offline on Windows :: https://visidocsverse.com/articles/manage-bibtex-files-offline-windows :: Managing BibTeX bibliographies as portable plain text on Windows.
 
