@@ -191,7 +191,7 @@ footer .fl a:hover{color:var(--ink)}
   <p class="date">Research-backed guides to taming document chaos — each one earns its place.</p>
   <p>Every article here answers one specific question researchers, writers and analysts actually search when their folders stop working: how to organize thousands of PDFs offline, how to run a literature review without drowning, which note-taking setup survives contact with a real thesis. One keyword, one page, no filler. Read <a href="/editorial">how every article is made</a>.</p>
 
-  <p class="browse"><b>Browse:</b> <a href="#migrations">Migrations &amp; comparisons</a><span class="sep">·</span> <a href="#offline-security">Offline &amp; security</a><span class="sep">·</span> <a href="#doctoral">Doctoral systems</a><span class="sep">·</span> <a href="#az">All guides A–Z</a></p>
+  <p class="browse"><b>Browse:</b> <a href="#migrations">Migrations &amp; comparisons</a><span class="sep">·</span> <a href="#offline-security">Offline &amp; security</a><span class="sep">·</span> <a href="#doctoral">Doctoral systems</a><span class="sep">·</span> <a href="#az">All guides A–Z</a><span class="sep">·</span> <a href="#newest">Sort by date</a></p>
   <div class="catpills" id="catPills" role="group" aria-label="Filter guides by category">
     <button type="button" class="tab on" data-filter="all" aria-pressed="true">All</button>
     <button type="button" class="tab" data-filter="migrations" aria-pressed="false">Migrations</button>
@@ -200,7 +200,7 @@ footer .fl a:hover{color:var(--ink)}
   </div>
 
   <h2>Latest articles</h2>
-  <!-- ARTICLE-INDEX:START — the article builder injects one entry per published article here (newest first) within its collection cluster. Pretty URLs only (/articles/slug — no .html hrefs, avoids split link equity). No Keyword labels in public HTML (keyword lives in <title>, <h1> and slug only). Cluster sections carry data-cluster for the filter pills (publish.js inserts after the section's p.sub); #azList is kept alphabetically sorted by title. -->
+  <!-- ARTICLE-INDEX:START — the article builder injects one entry per published article here (newest first) within its collection cluster. Pretty URLs only (/articles/slug — no .html hrefs, avoids split link equity). No Keyword labels in public HTML (keyword lives in <title>, <h1> and slug only). Cluster sections carry data-cluster for the filter pills (publish.js inserts after the section's p.sub); #azList is kept alphabetically sorted by title, #dateList newest-first by slot date (data-d). -->
   <section class="cluster" data-cluster="migrations">
   <h2 id="migrations">Tool migrations &amp; comparisons</h2>
   <p class="sub" style="font-size:15px">Leaving a cloud manager, or choosing what to keep. Each guide owns one migration question — pick yours, then follow the series links inside.</p>
@@ -288,6 +288,20 @@ footer .fl a:hover{color:var(--ink)}
 <li data-t="secure local pdf management software for researchers"><a href="/articles/secure-local-pdf-management">Secure Local PDF Management Software for Researchers</a></li>
 <li data-t="zotero alternatives for visual learners: best spatial tools"><a href="/articles/zotero-alternatives-visual-learners">Zotero Alternatives for Visual Learners: Best Spatial Tools</a></li>
   </ul>
+  <h2 id="newest">Newest first</h2>
+  <p class="sub" style="font-size:15px">Every guide on one shelf, newest first. The pills above filter by category instead.</p>
+  <ul id="dateList">
+    <li data-d="2026-12-07"><a href="/articles/mendeley-alternatives-offline">Mendeley Alternatives That Work Offline: A Migration Guide</a> <span class="micro">· 2026-12-07</span></li>
+    <li data-d="2026-12-06"><a href="/articles/track-document-views-offline">How to Track Document Views Offline Without the Cloud</a> <span class="micro">· 2026-12-06</span></li>
+    <li data-d="2026-12-05"><a href="/articles/organize-literature-review-offline">Organize Literature Review Offline: Avoid the Folder Trap</a> <span class="micro">· 2026-12-05</span></li>
+    <li data-d="2026-12-04"><a href="/articles/local-alternative-cloud-document-managers">Local Alternative to Cloud Document Managers: Reclaim Data</a> <span class="micro">· 2026-12-04</span></li>
+    <li data-d="2026-12-03"><a href="/articles/zotero-alternatives-visual-learners">Zotero Alternatives for Visual Learners: Best Spatial Tools</a> <span class="micro">· 2026-12-03</span></li>
+    <li data-d="2026-12-02"><a href="/articles/offline-reference-manager-doctoral-students">Offline Reference Managers for Doctoral Students: Top Picks</a> <span class="micro">· 2026-12-02</span></li>
+    <li data-d="2026-12-01"><a href="/articles/secure-local-pdf-management">Secure Local PDF Management Software for Researchers</a> <span class="micro">· 2026-12-01</span></li>
+    <li data-d="2026-11-30"><a href="/articles/local-pdf-manager-visual-linking">Best Local PDF Manager with Visual Linking for Windows</a> <span class="micro">· 2026-11-30</span></li>
+    <li data-d="2026-11-27"><a href="/articles/manage-bibtex-files-offline-windows">How to Manage BibTeX Files Offline on Windows</a> <span class="micro">· 2026-11-27</span></li>
+    <li data-d="2026-11-26"><a href="/articles/offline-pdf-organizer">Offline PDF Organizer for Researchers Who Hate Filing</a> <span class="micro">· 2026-11-26</span></li>
+  </ul>
   <!-- ARTICLE-INDEX:END -->
 
   <h2>What we cover</h2>
@@ -369,6 +383,33 @@ footer .fl a:hover{color:var(--ink)}
         link.textContent=r.t;
         li.appendChild(link);
         az.appendChild(li);
+      });
+    }
+    // Date shelf: rebuild newest-first from the cards, so publisher-added
+    // guides slot in by date even if the static list below ever drifts (no-JS keeps it).
+    var dateList=document.getElementById('dateList');
+    if(dateList){
+      var drows=Array.prototype.slice.call(document.querySelectorAll('section.cluster .card')).map(function(c){
+        var a=c.querySelector('h3 a');
+        var mic=c.querySelector('p.micro');
+        var dm=mic?mic.textContent.match(/Published (\d{4}-\d{2}-\d{2})/):null;
+        return {t:a.textContent.replace(/\s+/g,' ').trim(),h:a.getAttribute('href'),d:dm?dm[1]:''};
+      }).filter(function(r,i,arr){return arr.findIndex(function(x){return x.h===r.h;})===i;});
+      drows.sort(function(a,b){return a.d===b.d?(a.t.toLowerCase()<b.t.toLowerCase()?-1:1):(a.d<b.d?1:-1);});
+      dateList.innerHTML='';
+      drows.forEach(function(r){
+        var li=document.createElement('li');
+        li.setAttribute('data-d',r.d);
+        var link=document.createElement('a');
+        link.setAttribute('href',r.h);
+        link.textContent=r.t;
+        li.appendChild(link);
+        li.appendChild(document.createTextNode(' '));
+        var stamp=document.createElement('span');
+        stamp.setAttribute('class','micro');
+        stamp.textContent='· '+r.d;
+        li.appendChild(stamp);
+        dateList.appendChild(li);
       });
     }
   })();

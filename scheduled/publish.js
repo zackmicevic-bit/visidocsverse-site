@@ -98,7 +98,22 @@ azItems.sort((a, b) => {
   const ka = a.match(/data-t="([^"]*)"/)[1], kb = b.match(/data-t="([^"]*)"/)[1];
   return ka < kb ? -1 : ka > kb ? 1 : 0;
 });
-const hub3 = hub2.slice(0, azIdx + azOpen.length) + '\n' + azItems.join('\n') + '\n  ' + hub2.slice(azCloseIdx);
+const hub2b = hub2.slice(0, azIdx + azOpen.length) + '\n' + azItems.join('\n') + '\n  ' + hub2.slice(azCloseIdx);
+// 2c. Date shelf: keep #dateList newest-first by slot date (data-d).
+const dateOpen = '<ul id="dateList">';
+const dateIdx = hub2b.indexOf(dateOpen);
+if (dateIdx < 0) fail('hub date list missing: ' + dateOpen);
+const dateCloseIdx = hub2b.indexOf('</ul>', dateIdx);
+if (dateCloseIdx < 0) fail('hub date list unclosed');
+const dateInner = hub2b.slice(dateIdx + dateOpen.length, dateCloseIdx);
+const dateItems = dateInner.match(/<li data-d="[^"]*">[\s\S]*?<\/li>/g) || [];
+if (dateItems.some(li => li.includes('/articles/' + due.slug + '">'))) fail('date list already lists ' + due.slug);
+dateItems.push('    <li data-d="' + due.date + '"><a href="/articles/' + due.slug + '">' + due.title + '</a> <span class="micro">· ' + due.date + '</span></li>');
+dateItems.sort((a, b) => {
+  const ka = a.match(/data-d="([^"]*)"/)[1], kb = b.match(/data-d="([^"]*)"/)[1];
+  return ka === kb ? 0 : (ka < kb ? 1 : -1);
+});
+const hub3 = hub2b.slice(0, dateIdx + dateOpen.length) + '\n' + dateItems.join('\n') + '\n  ' + hub2b.slice(dateCloseIdx);
 fs.writeFileSync(hubPath, hub3);
 
 // 3. Sitemap: add article URL + bump hub lastmod.
