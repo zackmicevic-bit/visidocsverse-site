@@ -34,6 +34,8 @@
 
 ### Offline & Security Workflows
 
+- How to Track Document Views Offline Without the Cloud :: https://visidocsverse.com/articles/track-document-views-offline :: Track document views offline without the cloud: resume reading instantly and keep history on your PC. Private by design. Start your trial today.
+
 - Secure Local PDF Management Software for Researchers :: https://visidocsverse.com/articles/secure-local-pdf-management :: Keeping sensitive research on your own hardware with on-device indexing and no account.
 - Best Local PDF Manager with Visual Linking for Windows :: https://visidocsverse.com/articles/local-pdf-manager-visual-linking :: Navigating thousands of PDFs as a spatial map instead of folders.
 - Offline PDF Organizer for Researchers Who Hate Filing :: https://visidocsverse.com/articles/offline-pdf-organizer :: Filing thousands of PDFs so any paper is found in under a minute, fully offline.

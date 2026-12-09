@@ -81,7 +81,8 @@
       "minutes": 7,
       "blurb": "See which papers you actually read — not what the cloud logs. Local view history that stays on your PC.",
       "meta": "Track document views offline without the cloud: resume reading instantly and keep history on your PC. Private by design. Start your trial today.",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-09"
     },
     {
       "date": "2026-12-07",
