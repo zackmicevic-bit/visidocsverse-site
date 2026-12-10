@@ -105,7 +105,8 @@
       "minutes": 7,
       "blurb": "EndNote ties your library to subscriptions and sync. Move to offline-first tools and keep every PDF and citation on your own PC.",
       "meta": "Leaving EndNote? Move to an offline-first alternative that keeps your PDFs and citations on your PC. Migrate without the cloud. Start your trial today.",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-10"
     }
   ]
 }

@@ -28,6 +28,8 @@
 
 ### Tool Migrations
 
+- EndNote Alternative That Works Offline: A Migration Guide :: https://visidocsverse.com/articles/endnote-alternative-offline :: Leaving EndNote? Move to an offline-first alternative that keeps your PDFs and citations on your PC. Migrate without the cloud. Start your trial today.
+
 - Mendeley Alternatives That Work Offline: A Migration Guide :: https://visidocsverse.com/articles/mendeley-alternatives-offline :: Leaving Mendeley with every PDF and citation intact via .bib/.ris export into a local-first setup.
 - Local Alternative to Cloud Document Managers: Reclaim Data :: https://visidocsverse.com/articles/local-alternative-cloud-document-managers :: Deciding between rented cloud access and owned local-first architecture for a research library.
 - Zotero Alternatives for Visual Learners: Best Spatial Tools :: https://visidocsverse.com/articles/zotero-alternatives-visual-learners :: Adding a spatial thinking layer alongside Zotero for visual learners who outgrow lists.
