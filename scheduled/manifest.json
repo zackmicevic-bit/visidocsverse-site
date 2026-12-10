@@ -95,6 +95,17 @@
       "meta": "Leaving Mendeley? Discover offline-first Mendeley alternatives that keep your library on your PC. Migrate without the cloud. Start your trial today.",
       "published": true,
       "publishedDate": "2026-12-07"
+    },
+    {
+      "date": "2026-12-08",
+      "slug": "endnote-alternative-offline",
+      "file": "scheduled/2026-12-08-endnote-alternative-offline.html",
+      "title": "EndNote Alternative That Works Offline: A Migration Guide",
+      "keyword": "endnote alternative offline",
+      "minutes": 7,
+      "blurb": "EndNote ties your library to subscriptions and sync. Move to offline-first tools and keep every PDF and citation on your own PC.",
+      "meta": "Leaving EndNote? Move to an offline-first alternative that keeps your PDFs and citations on your PC. Migrate without the cloud. Start your trial today.",
+      "published": false
     }
   ]
 }
