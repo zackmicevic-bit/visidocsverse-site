@@ -40,6 +40,7 @@ fs.writeFileSync(articlePath, page);
 const CLUSTERS = {
   'mendeley-alternatives-offline': ['Tool migrations &amp; comparisons', 'Migration off Mendeley'],
   'endnote-alternative-offline': ['Tool migrations &amp; comparisons', 'Migration off EndNote'],
+  'paperpile-alternative-offline': ['Tool migrations &amp; comparisons', 'Migration off Paperpile'],
   'zotero-alternatives-visual-learners': ['Tool migrations &amp; comparisons', 'Visual-learner setup'],
   'local-alternative-cloud-document-managers': ['Tool migrations &amp; comparisons', 'Ownership &amp; architecture'],
   'secure-local-pdf-management': ['Offline &amp; security workflows', 'Privacy &amp; threat model'],

@@ -107,6 +107,18 @@
       "meta": "Leaving EndNote? Move to an offline-first alternative that keeps your PDFs and citations on your PC. Migrate without the cloud. Start your trial today.",
       "published": true,
       "publishedDate": "2026-12-10"
+    },
+    {
+      "date": "2026-12-09",
+      "slug": "paperpile-alternative-offline",
+      "file": "scheduled/2026-12-09-paperpile-alternative-offline.html",
+      "title": "Paperpile Alternative That Works Offline: Migration Guide",
+      "keyword": "paperpile alternative offline",
+      "minutes": 7,
+      "blurb": "Paperpile lives in your browser behind a Google sign-in. Move to offline-first tools and keep every PDF and citation on your own PC.",
+      "meta": "Leaving Paperpile? Keep PDFs and citations on your PC with an offline-first alternative. Migrate out of Google Drive. Start your trial today.",
+      "published": true,
+      "publishedDate": "2026-12-11"
     }
   ]
 }

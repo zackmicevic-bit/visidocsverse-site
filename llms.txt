@@ -28,6 +28,8 @@
 
 ### Tool Migrations
 
+- Paperpile Alternative That Works Offline: Migration Guide :: https://visidocsverse.com/articles/paperpile-alternative-offline :: Leaving Paperpile? Keep PDFs and citations on your PC with an offline-first alternative. Migrate out of Google Drive. Start your trial today.
+
 - EndNote Alternative That Works Offline: A Migration Guide :: https://visidocsverse.com/articles/endnote-alternative-offline :: Leaving EndNote? Move to an offline-first alternative that keeps your PDFs and citations on your PC. Migrate without the cloud. Start your trial today.
 
 - Mendeley Alternatives That Work Offline: A Migration Guide :: https://visidocsverse.com/articles/mendeley-alternatives-offline :: Leaving Mendeley with every PDF and citation intact via .bib/.ris export into a local-first setup.
