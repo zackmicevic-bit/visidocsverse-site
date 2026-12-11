@@ -219,7 +219,7 @@ footer .fl a:hover{color:var(--ink)}
 
 <footer><div class="wrap">
   <span><img class="fmark" src="https://user.uploads.dev/file/d3fafab83015367c8e11dd9ec7d31a41.png" alt="" width="22" height="22"> VISIDOCSVERSE — a living 3D document universe.</span>
-  <span class="fl"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/articles">Articles</a><a href="/editorial">Editorial policy</a><a href="/about">About</a></span>
+  <span class="fl"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/articles">Articles</a><a href="/editorial">Editorial policy</a><a href="/about">About</a><a href="/affiliates">Affiliates</a></span>
   <span>Checkout & licensing by Dodo Payments · Your files never leave your PC.</span>
 </div></footer>
 
@@ -256,11 +256,23 @@ footer .fl a:hover{color:var(--ink)}
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
       if(!a||a.target==='_blank')return;
-      var m=/^((?:index|privacy|terms|tutorials|articles|editorial|about|moment-[a-z]+|articles\/[a-z0-9-]+)\.html)(#.*)?$/.exec(a.getAttribute('href')||'');
-      if(!m)return;
+      var raw=a.getAttribute('href')||'';
+      if(/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw))return;
+      var hash='',pathOnly=raw,hi=raw.indexOf('#');
+      if(hi>=0){hash=raw.slice(hi+1);pathOnly=raw.slice(0,hi);}
+      pathOnly=pathOnly.split('?')[0].replace(/^\s+|\s+$/g,'');
+      if(!pathOnly)return;
+      var p=pathOnly.replace(/^\.\//,'').replace(/^\//,'').replace(/\/$/,'').replace(/\.html$/,'').replace(/^(?:\.\.\/)+/,'');
+      var file='';
+      if(p===''||p==='index'){file='index.html';}
+      else if(/^(privacy|terms|tutorials|download|about|articles|editorial|affiliates)$/.test(p)){file=p+'.html';}
+      else if(/^moment-[a-z]+$/.test(p)){file=p+'.html';}
+      else if(/^articles\/[a-z0-9-]+$/.test(p)){file=p+'.html';}
+      else if(/^affiliates-kit\/.+$/.test(p)||/^download\/file$/.test(p)){e.preventDefault();return;}
+      else return;
       e.preventDefault();
-      pendingHash=m[2]?m[2].slice(1):'';
-      try{parent.postMessage({webSandboxLoad:m[1]},'*');}catch(err){}
+      pendingHash=hash||'';
+      try{parent.postMessage({webSandboxLoad:file},'*');}catch(err){}
     });
   })();
 })();

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560">
+<defs><radialGradient id="bg" cx="0.5" cy="0.36" r="1"><stop offset="0" stop-color="#1b2742"/><stop offset="0.6" stop-color="#0e1422"/><stop offset="1" stop-color="#0a0e16"/></radialGradient></defs>
+<rect width="420" height="560" fill="url(#bg)"/>
+<circle cx="210" cy="180" r="72" fill="none" stroke="#ffce6b" stroke-width="5"/>
+<ellipse cx="210" cy="180" rx="126" ry="42" fill="none" stroke="#ffce6b" stroke-width="2.4" opacity="0.7" transform="rotate(-18 210 180)"/>
+<circle cx="210" cy="180" r="14" fill="#ffce6b"/>
+<circle cx="312" cy="140" r="9" fill="#7db4ff"/>
+<text x="210" y="330" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="bold" letter-spacing="3" fill="#ffffff">VISIDOCSVERSE</text>
+<text x="210" y="372" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#ffce6b">Stop filing. Start flying.</text>
+<text x="210" y="404" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#9aa7c2">Offline-first 3D research universe</text>
+<text x="210" y="428" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#9aa7c2">21-day free trial · then $4/mo</text>
+<rect x="110" y="458" width="200" height="44" rx="10" fill="#ffce6b"/>
+<text x="210" y="487" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#160e00">visidocsverse.com</text>
+<text x="210" y="528" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6b7791">Ask this wall's owner for their tracked link</text>
+</svg>

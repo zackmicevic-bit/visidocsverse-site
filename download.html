@@ -34,6 +34,47 @@ a.ghost{display:inline-block;margin-top:12px;color:#ffce6b;font-size:14px;font-w
   <p class="micro" style="margin-top:6px">Dodo's email sometimes lands in spam/junk — if it doesn't arrive, search your spam folder for “Dodo”.</p>
   <p class="micro">After downloading: double-click the installer, click More info → Run anyway past the Windows warning, then open the app. <a href="/#install" style="color:#ffce6b">Step-by-step with pictures →</a></p>
 </div>
+<script>
+(function(){
+  if(String(window.location.href).indexOf('about:srcdoc')!==0)return;
+  var pendingHash='';
+  window.addEventListener('message',function(e){
+    var d=e&&e.data;
+    if(!d||typeof d!=='object'||!d.webSandboxPage)return;
+    if(d.error||typeof d.html!=='string'){
+      document.open();
+      document.write('<body style="margin:0;background:#0d1117;color:#dbe4f5;font:14px/1.6 system-ui,sans-serif;padding:40px"><h2 style="color:#ffce6b">Page not reachable yet</h2><p>Reload the preview page once, then reopen the sandbox.</p></body>');
+      document.close();
+      return;
+    }
+    document.open();document.write(d.html);document.close();
+    var hid=pendingHash;pendingHash='';
+    if(hid)setTimeout(function(){var t=document.getElementById(hid);if(t)t.scrollIntoView();},60);
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a||a.target==='_blank')return;
+    var raw=a.getAttribute('href')||'';
+    if(/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw))return;
+    if(raw.charAt(0)==='#')return;
+    var hash='',pathOnly=raw,hi=raw.indexOf('#');
+    if(hi>=0){hash=raw.slice(hi+1);pathOnly=raw.slice(0,hi);}
+    pathOnly=pathOnly.split('?')[0].replace(/^\s+|\s+$/g,'');
+    if(!pathOnly)return;
+    var p=pathOnly.replace(/^\.\//,'').replace(/^\//,'').replace(/\/$/,'').replace(/\.html$/,'').replace(/^(?:\.\.\/)+/,'');
+    var file='';
+    if(p===''||p==='index'){file='index.html';}
+    else if(/^(privacy|terms|tutorials|download|about|articles|editorial|affiliates)$/.test(p)){file=p+'.html';}
+    else if(/^moment-[a-z]+$/.test(p)){file=p+'.html';}
+    else if(/^articles\/[a-z0-9-]+$/.test(p)){file=p+'.html';}
+    else if(/^affiliates-kit\/.+$/.test(p)||/^download\/file$/.test(p)){e.preventDefault();return;}
+    else return;
+    e.preventDefault();
+    pendingHash=hash||'';
+    try{parent.postMessage({webSandboxLoad:file},'*');}catch(err){}
+  });
+})();
+</script>
 <!-- redeploy 2026-11-20 pm — no visible change, retriggers Vercel webhook -->
 </body>
 </html>

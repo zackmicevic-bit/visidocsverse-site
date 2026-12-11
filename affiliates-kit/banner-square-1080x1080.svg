@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf9a"/><stop offset=".5" stop-color="#ffc93e"/><stop offset="1" stop-color="#dd8f0e"/></linearGradient>
+<radialGradient id="bg" cx="0.5" cy="0.34" r="1"><stop offset="0" stop-color="#1b2742"/><stop offset="0.6" stop-color="#0e1422"/><stop offset="1" stop-color="#0a0e16"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="url(#bg)"/>
+<circle cx="540" cy="360" r="110" fill="none" stroke="#ffce6b" stroke-width="6"/>
+<ellipse cx="540" cy="360" rx="195" ry="66" fill="none" stroke="#ffce6b" stroke-width="3" opacity="0.7" transform="rotate(-18 540 360)"/>
+<ellipse cx="540" cy="360" rx="148" ry="148" fill="none" stroke="#7db4ff" stroke-width="2" opacity="0.45"/>
+<circle cx="540" cy="360" r="22" fill="#ffce6b"/>
+<circle cx="700" cy="298" r="12" fill="#7db4ff"/>
+<circle cx="415" cy="448" r="9" fill="#eef2fb"/>
+<text x="540" y="620" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" letter-spacing="5" fill="#eef2fb">VISIDOCSVERSE</text>
+<text x="540" y="700" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" fill="#ffce6b">Stop filing. Start flying.</text>
+<text x="540" y="762" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#9aa7c2">Hundreds of PDFs, orbiting your thesis.</text>
+<text x="540" y="806" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#9aa7c2">100% offline-first · Windows</text>
+<rect x="330" y="866" width="420" height="84" rx="16" fill="url(#g)"/>
+<text x="540" y="921" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="bold" fill="#160e00">Get VisiDocsverse</text>
+<text x="540" y="990" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#9aa7c2">21-day free trial · then $4/mo</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf9a"/><stop offset=".5" stop-color="#ffc93e"/><stop offset="1" stop-color="#dd8f0e"/></linearGradient>
+<radialGradient id="bg" cx="0.5" cy="0.28" r="1.1"><stop offset="0" stop-color="#1b2742"/><stop offset="0.6" stop-color="#0e1422"/><stop offset="1" stop-color="#0a0e16"/></radialGradient></defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<circle cx="540" cy="560" r="150" fill="none" stroke="#ffce6b" stroke-width="7"/>
+<ellipse cx="540" cy="560" rx="265" ry="90" fill="none" stroke="#ffce6b" stroke-width="3.4" opacity="0.7" transform="rotate(-18 540 560)"/>
+<ellipse cx="540" cy="560" rx="200" ry="200" fill="none" stroke="#7db4ff" stroke-width="2.4" opacity="0.45"/>
+<circle cx="540" cy="560" r="30" fill="#ffce6b"/>
+<circle cx="760" cy="476" r="16" fill="#7db4ff"/>
+<circle cx="368" cy="682" r="12" fill="#eef2fb"/>
+<text x="540" y="950" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="bold" letter-spacing="5" fill="#eef2fb">VISIDOCSVERSE</text>
+<text x="540" y="1060" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" fill="#ffce6b">Stop filing.</text>
+<text x="540" y="1140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" fill="#ffce6b">Start flying.</text>
+<text x="540" y="1240" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#9aa7c2">Your PDFs, notes and datasets —</text>
+<text x="540" y="1290" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#9aa7c2">one offline 3D universe.</text>
+<rect x="290" y="1380" width="500" height="100" rx="18" fill="url(#g)"/>
+<text x="540" y="1446" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" fill="#160e00">Get VisiDocsverse</text>
+<text x="540" y="1530" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#9aa7c2">21-day free trial · then $4/mo</text>
+<text x="540" y="1700" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#9aa7c2">visidocsverse.com</text>
+<text x="540" y="1800" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#6b7791">Affiliate showcase — the poster may earn</text>
+<text x="540" y="1834" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#6b7791">a commission on referred subscriptions.</text>
+</svg>
