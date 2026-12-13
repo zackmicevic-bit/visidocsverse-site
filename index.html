@@ -94,7 +94,8 @@ h1 .gold{background:linear-gradient(180deg,#fff3d6,#ffce6b);-webkit-background-c
 .pill{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);padding:6px 12px;border-radius:999px;font-size:13px}
 /* MOTION */
 .motion{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.shot{background:#0b1120;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden}
+.shot{background:#0b1120;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;position:relative}
+.shot .real{position:absolute;top:12px;left:12px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#ffe9bd;background:rgba(10,14,22,.82);border:1px solid rgba(255,206,107,.5);padding:4px 9px;border-radius:999px}
 .shot video{display:block;width:100%;aspect-ratio:960/356;background:#05080e}
 .shot .cap{padding:14px 18px;font-size:14px;color:var(--mut);line-height:1.6}
 .shot .cap b{color:var(--ink)}
@@ -299,10 +300,10 @@ footer .fl a:hover{color:var(--ink)}
   <h2 class="rv">Watch gravity work.</h2>
   <p class="sub rv">Captured live from the app — no mockups, no animation. Documents orbit, tethers glow, search spotlights the matches.</p>
   <div class="motion">
-    <div class="shot rv"><video data-src="https://user.uploads.dev/file/bc672b0286a9174e37abc908a5898a77.webm" muted loop playsinline preload="none"></video><div class="cap"><b>From intake to orbit.</b> Drop a folder — 12 documents captured, parsed and seated in the universe. This is where every constellation starts: the intake panel, then the slow gyre.</div></div>
-    <div class="shot rv"><video data-src="https://user.uploads.dev/file/cb03f327d3ec3e95e873f7636e8a15eb.webm" muted loop playsinline preload="none"></video><div class="cap"><b>Easy-locate documents.</b> Click on a body (document) and see where it is the reader pane inventory.</div></div>
-    <div class="shot rv"><video data-src="https://user.uploads.dev/file/288c0f092cd68c5b88e428e494415db1.webm" muted loop playsinline preload="none"></video><div class="cap"><b>Click to read.</b> Touch any body and the reader docks beside it — full text, tags and notes riding above — while everything it connects to stays in view.</div></div>
-    <div class="shot rv"><video data-src="https://user.uploads.dev/file/c342ecb422bce4adefa6fa36ee13a0b1.webm" poster="https://user.uploads.dev/file/1004514d8f2c3f732617b46fa0b06702.jpg" muted loop playsinline preload="none"></video><div class="cap"><b>Context stays tethered.</b> The open document keeps its glowing lines to every related body. Follow a tether to hop the neighborhood without losing your place.</div></div>
+    <div class="shot rv"><video data-src="https://user.uploads.dev/file/bc672b0286a9174e37abc908a5898a77.webm" muted loop playsinline preload="none"></video><span class="real">◉ REAL APP</span><div class="cap"><b>From intake to orbit.</b> Drop a folder — 12 documents captured, parsed and seated in the universe. This is where every constellation starts: the intake panel, then the slow gyre.</div></div>
+    <div class="shot rv"><video data-src="https://user.uploads.dev/file/cb03f327d3ec3e95e873f7636e8a15eb.webm" muted loop playsinline preload="none"></video><span class="real">◉ REAL APP</span><div class="cap"><b>Easy-locate documents.</b> Click on a body (document) and see where it is the reader pane inventory.</div></div>
+    <div class="shot rv"><video data-src="https://user.uploads.dev/file/288c0f092cd68c5b88e428e494415db1.webm" muted loop playsinline preload="none"></video><span class="real">◉ REAL APP</span><div class="cap"><b>Click to read.</b> Touch any body and the reader docks beside it — full text, tags and notes riding above — while everything it connects to stays in view.</div></div>
+    <div class="shot rv"><video data-src="https://user.uploads.dev/file/c342ecb422bce4adefa6fa36ee13a0b1.webm" poster="https://user.uploads.dev/file/1004514d8f2c3f732617b46fa0b06702.jpg" muted loop playsinline preload="none"></video><span class="real">◉ REAL APP</span><div class="cap"><b>Context stays tethered.</b> The open document keeps its glowing lines to every related body. Follow a tether to hop the neighborhood without losing your place.</div></div>
   </div>
 </div></section>
 
