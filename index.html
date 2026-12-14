@@ -130,16 +130,18 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:12px 0 12px;letter-s
 .orbits{position:relative;height:260px;background:radial-gradient(circle at 50% 50%,#16213a,#0b1120 70%);border-radius:14px;border:1px solid rgba(255,255,255,.08);overflow:hidden}
 .orbits svg{position:absolute;inset:0;width:100%;height:100%}
 .lgnd{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--mut)}
-/* POCKET-UNIVERSE DEMO */
-.demo-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:16px;margin-top:28px;align-items:stretch}
-.demo-stage{position:relative;background:radial-gradient(circle at 50% 50%,#16213a,#0b1120 70%);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;min-height:440px}
-.demo-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
-.demo-hint{position:absolute;right:14px;bottom:12px;font-size:12px;color:var(--dim);pointer-events:none}
-.dpills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-.dpills span{font-size:11.5px;font-weight:700;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:3px 9px;background:rgba(255,206,107,.08)}
-.demo-panel p{color:var(--mut);font-size:14px;line-height:1.65}
-.demo-panel a{color:var(--gold);font-weight:700;text-decoration:none}
-.demo-panel a:hover{text-decoration:underline}
+/* ARRANGE SHOWCASE (Distribute + Organize live miniature) */
+.arr-stage{position:relative;background:radial-gradient(circle at 50% 50%,#16213a,#0b1120 70%);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;min-height:440px;margin-top:28px}
+.arr-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.arr-pills{position:absolute;left:14px;top:12px;display:flex}
+.arr-pill{border:1px solid rgba(255,255,255,.14);background:rgba(10,14,22,.85);color:var(--mut);padding:8px 16px;font-weight:800;font-size:13px;cursor:pointer;margin-left:-1px;font-family:inherit}
+.arr-pill:first-child{margin-left:0;border-radius:999px 0 0 999px}
+.arr-pill:last-child{border-radius:0 999px 999px 0}
+.arr-pill:hover{color:var(--ink);border-color:rgba(255,206,107,.5)}
+.arr-pill.on{background:linear-gradient(180deg,#ffe1a0,#f5b83f);color:#241a05;border-color:transparent}
+.arr-live{position:absolute;top:14px;right:12px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#ffe9bd;background:rgba(10,14,22,.82);border:1px solid rgba(255,206,107,.5);padding:4px 9px;border-radius:999px}
+.arr-hint{position:absolute;right:14px;bottom:12px;font-size:12px;color:var(--dim);pointer-events:none}
+.card.gold{border-color:rgba(255,206,107,.45);background:rgba(255,206,107,.05);box-shadow:0 20px 60px rgba(245,184,63,.12)}
 /* STATS */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
 .stat{background:rgba(255,206,107,.06);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
@@ -239,7 +241,7 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-con
 .rv.in{opacity:1;transform:none}
 @media(max-width:900px){
   .nav-cta .btn-ghost{display:none}
-  .hero-grid,.grid3,.grid2,.steps,.price-wrap,.viewbox,.motion,.notai-grid,.who-grid,.demo-grid{grid-template-columns:1fr}
+  .hero-grid,.grid3,.grid2,.steps,.price-wrap,.viewbox,.motion,.notai-grid,.who-grid{grid-template-columns:1fr}
   .nav-links{display:none}
   .stats{grid-template-columns:1fr 1fr}
   section.block{padding:52px 0}
@@ -356,19 +358,21 @@ footer .fl a:hover{color:var(--ink)}
   </div>
 </div></section>
 
-<section class="block" id="demo"><div class="wrap">
-  <div class="eyebrow rv">Hands on</div>
-  <h2 class="rv">Fly a pocket universe.</h2>
-  <p class="sub rv">A real miniature of the app's physics — twelve documents from a sample thesis, tethered by what they share. <b style="color:var(--ink)">Click any body</b> to read it at the center; follow its tethers to hop. Nothing leaves your browser.</p>
-  <div class="demo-grid rv">
-    <div class="demo-stage"><canvas id="demoCv" aria-label="Interactive pocket document universe. Click a body to read it."></canvas><div class="demo-hint" id="demoHint">click a body →</div></div>
-    <div class="side-card demo-panel">
-      <h4 id="demoTitle">12 documents in orbit</h4>
-      <div class="dpills" id="demoTags"></div>
-      <p id="demoExcerpt">Pick any glowing body to dock the reader on it — its tethers light up gold and everything it connects to is one click away.</p>
-      <p class="micro" id="demoLinks" style="margin-bottom:12px"></p>
-      <button class="btn btn-ghost btn-sm" id="demoReset" type="button">Reset view</button>
+<section class="block" id="arrange"><div class="wrap">
+  <div class="eyebrow rv">Arrange the universe</div>
+  <h2 class="rv">One tap: orb. One tap: grid.</h2>
+  <p class="sub rv">Two bottom-pill buttons do the tidying for you — shown here live on a pocket corpus of twelve documents. <b style="color:var(--ink)">Press Distribute or Organize</b> and watch them fall into formation. Nothing leaves your browser.</p>
+  <div class="arr-stage rv">
+    <canvas id="arrCv" aria-label="Live miniature. Press Distribute or Organize to rearrange twelve documents."></canvas>
+    <div class="arr-pills" role="tablist" aria-label="Arrange modes">
+      <button class="arr-pill on" type="button" data-m="orbit" role="tab" aria-selected="true">Orbit</button><button class="arr-pill" type="button" data-m="dist" role="tab" aria-selected="false">◈ Distribute</button><button class="arr-pill" type="button" data-m="org" role="tab" aria-selected="false">▦ Organize</button>
     </div>
+    <span class="arr-live">◉ LIVE MINIATURE</span>
+    <div class="arr-hint">press a pill to rearrange ↑</div>
+  </div>
+  <div class="grid2">
+    <div class="card rv"><div class="ic">◈</div><h3>Distribute: the whole verse in one glance</h3><p>Pictured above: every body pinned in a <b>fit-to-screen orb</b> — the sun at the center, the rest on mass-ranked shells scaled to your viewport — while drift freezes and pan, zoom and orbit keep working. A glass <b>verse map</b> docks bottom-right: a live top-down chart of everything, so the full collection stays visible while you dive close. Toggle off and every body re-seats settled, orbital dynamics restored.</p></div>
+    <div class="card gold rv"><span class="tag">NEW</span><div class="ic">▦</div><h3>Organize: the tidy grid</h3><p>Pictured above: every body pinned in a <b>clean grid that fits the screen</b> — mass-ranked, evenly spaced, zero overlap. The fastest way to take attendance of a big intake: scan the whole corpus at a glance, spot the heavyweights, then toggle off and the universe re-seats settled and resumes orbiting exactly where physics left it.</p></div>
   </div>
 </div></section>
 
@@ -791,9 +795,10 @@ Most similar in your workspace:
       try{v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(err){}});},{rootMargin:'400px'});
     document.querySelectorAll('video[data-src]').forEach(function(v){vio.observe(v);});
   }catch(e){}
-  // Pocket-universe demo: real spring physics on a 12-document sample corpus.
+  // Arrange showcase: the same 12-document corpus in three formations —
+  // free orbit, Distribute orb, Organize grid. Auto-cycles until touched.
   (function(){
-    var cv=document.getElementById('demoCv');if(!cv)return;
+    var cv=document.getElementById('arrCv');if(!cv)return;
     var stage=cv.parentElement,ctx=cv.getContext('2d');
     var DOCS=[
       {t:'Monsoon Markets — thesis draft',x:'The central argument: monsoon winds scheduled empire. Whoever read the weather taxed the trade.',tags:['trade','climate','method'],m:12},
@@ -809,36 +814,47 @@ Most similar in your workspace:
       {t:'Tide tables & pilot guides',x:'How to arrive alive: currents, reefs, and the month the sea changes its mind.',tags:['maps','method'],m:5},
       {t:'Chapter 4 — conclusions',x:'Empires did not conquer the monsoon; they scheduled themselves around it.',tags:['method','trade','climate'],m:10}
     ];
-    var N=DOCS.length,nodes=[],edges=[],W=600,H=440,focus=-1,hover=-1;
+    var N=DOCS.length,nodes=[],edges=[],W=600,H=440,mode='orbit',auto=true;
     for(var i=0;i<N;i++){var a=i/N*Math.PI*2;nodes.push({x:W/2+Math.cos(a)*150,y:H/2+Math.sin(a)*120,vx:0,vy:0,r:5+DOCS[i].m*0.55});}
     for(var i=0;i<N;i++)for(var j=i+1;j<N;j++){var sh=DOCS[i].tags.filter(function(t){return DOCS[j].tags.indexOf(t)>-1;});if(sh.length)edges.push({a:i,b:j,w:sh.length});}
-    function neighbors(i){var o=[];edges.forEach(function(e){if(e.a===i)o.push(e.b);else if(e.b===i)o.push(e.a);});return o;}
-    var titleEl=document.getElementById('demoTitle'),tagsEl=document.getElementById('demoTags'),exEl=document.getElementById('demoExcerpt'),linksEl=document.getElementById('demoLinks'),hintEl=document.getElementById('demoHint');
-    function show(i){focus=i;var d=DOCS[i],nb=neighbors(i);
-      titleEl.textContent=d.t;
-      tagsEl.innerHTML=d.tags.map(function(t){return '<span>#'+t+'</span>';}).join('');
-      exEl.textContent='“'+d.x+'”';
-      linksEl.innerHTML=nb.length?('Tethered to '+nb.length+': '+nb.map(function(j){return '<a href="#" data-j="'+j+'">'+DOCS[j].t+'</a>';}).join(' · ')):'';
-      if(hintEl)hintEl.style.display='none';}
-    function clearAll(){focus=-1;titleEl.textContent='12 documents in orbit';tagsEl.innerHTML='';exEl.textContent='Pick any glowing body to dock the reader on it — its tethers light up gold and everything it connects to is one click away.';linksEl.innerHTML='';}
-    linksEl.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[data-j]'):null;if(!a)return;e.preventDefault();show(+a.getAttribute('data-j'));});
-    document.getElementById('demoReset').addEventListener('click',clearAll);
-    function pick(e,rad){var r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,best=-1,bd=rad*rad;
-      nodes.forEach(function(n,i){var dx=n.x-px,dy=n.y-py,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i;}});return best;}
-    cv.addEventListener('mousemove',function(e){hover=pick(e,26);cv.style.cursor=hover>-1?'pointer':'default';});
-    cv.addEventListener('click',function(e){var b=pick(e,30);if(b>-1)show(b);});
-    cv.addEventListener('mouseleave',function(){hover=-1;});
-    function resize(){var dpr=Math.min(2,window.devicePixelRatio||1);W=Math.max(280,stage.clientWidth);H=Math.max(380,Math.min(480,Math.round(stage.clientWidth*0.62)));cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
-    function draw(){ctx.clearRect(0,0,W,H);var cx=W/2,cy=H/2;
-      edges.forEach(function(e){var hot=(e.a===focus||e.b===focus);ctx.strokeStyle=hot?'rgba(255,206,107,.8)':'rgba(125,180,255,.18)';ctx.lineWidth=hot?1.8:1;ctx.beginPath();ctx.moveTo(nodes[e.a].x,nodes[e.a].y);ctx.lineTo(nodes[e.b].x,nodes[e.b].y);ctx.stroke();});
-      nodes.forEach(function(n,i2){var sun=(i2===focus),hov=(i2===hover);
+    // Mass rank drives both formations: heaviest is the sun / first cell.
+    var rank=nodes.map(function(n,k){return k;}).sort(function(p,q){return DOCS[q].m-DOCS[p].m;});
+    function targets(){
+      var cx=W/2,cy=H/2,T={},k;
+      if(mode==='dist'){
+        var rx=Math.min(W*0.36,330),ry=Math.min(H*0.36,195);
+        T[rank[0]]={x:cx,y:cy};
+        for(k=1;k<N;k++){var an=(k-1)/(N-1)*Math.PI*2-Math.PI/2;T[rank[k]]={x:cx+Math.cos(an)*rx,y:cy+Math.sin(an)*ry};}
+      }else if(mode==='org'){
+        var cols=4,rows=3,gw=Math.min(W*0.74,600),gh=Math.min(H*0.62,300);
+        for(k=0;k<N;k++){var c=k%cols,r=(k/cols)|0;T[rank[k]]={x:cx-gw/2+gw*c/(cols-1),y:cy-gh/2+gh*r/(rows-1)};}
+      }
+      return T;
+    }
+    var TT=targets();
+    var pills=Array.prototype.slice.call(stage.querySelectorAll('.arr-pill'));
+    function setMode(m,user){
+      mode=m;TT=targets();if(user)auto=false;
+      pills.forEach(function(b){var on=b.getAttribute('data-m')===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+    }
+    pills.forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-m'),true);});});
+    setInterval(function(){if(!auto)return;var order=['orbit','dist','org'];setMode(order[(order.indexOf(mode)+1)%order.length],false);},4200);
+    function resize(){var dpr=Math.min(2,window.devicePixelRatio||1);W=Math.max(280,stage.clientWidth);H=Math.max(380,Math.min(480,Math.round(stage.clientWidth*0.62)));cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);TT=targets();}
+    function draw(){ctx.clearRect(0,0,W,H);
+      var k;
+      if(mode!=='orbit'){ctx.fillStyle='rgba(255,255,255,.07)';for(k in TT){if(TT.hasOwnProperty(k)){ctx.beginPath();ctx.arc(TT[k].x,TT[k].y,1.6,0,7);ctx.fill();}}}
+      edges.forEach(function(e){var hot=(mode==='dist'&&(e.a===rank[0]||e.b===rank[0]));ctx.strokeStyle=hot?'rgba(255,206,107,.75)':(mode==='orbit'?'rgba(125,180,255,.18)':'rgba(125,180,255,.10)');ctx.lineWidth=hot?1.8:1;ctx.beginPath();ctx.moveTo(nodes[e.a].x,nodes[e.a].y);ctx.lineTo(nodes[e.b].x,nodes[e.b].y);ctx.stroke();});
+      nodes.forEach(function(n,i2){var sun=(mode==='dist'&&i2===rank[0]);
         if(sun){var g=ctx.createRadialGradient(n.x,n.y,2,n.x,n.y,n.r+14);g.addColorStop(0,'rgba(255,206,107,.85)');g.addColorStop(1,'rgba(255,206,107,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(n.x,n.y,n.r+14,0,7);ctx.fill();}
-        ctx.fillStyle=sun?'#ffce6b':(hov?'#cfe0ff':'#7db4ff');ctx.beginPath();ctx.arc(n.x,n.y,sun?n.r+3:n.r,0,7);ctx.fill();
-        if(sun||hov){ctx.fillStyle='#e8eefc';ctx.font='12px Inter,system-ui,sans-serif';ctx.fillText(DOCS[i2].t,n.x+n.r+8,n.y+4);}});}
-    function step(){var cx=W/2,cy=H/2,i,j;
-      for(i=0;i<N;i++)for(j=i+1;j<N;j++){var a=nodes[i],b=nodes[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy+40,d=Math.sqrt(d2),f=Math.min(900/d2,2),ux=dx/d,uy=dy/d;a.vx-=ux*f;a.vy-=uy*f;b.vx+=ux*f;b.vy+=uy*f;}
-      edges.forEach(function(e){var a=nodes[e.a],b=nodes[e.b],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+0.01,rest=e.w>1?95:110,f=(d-rest)*0.006*e.w,ux=dx/d,uy=dy/d;a.vx+=ux*f;a.vy+=uy*f;b.vx-=ux*f;b.vy-=uy*f;});
-      nodes.forEach(function(n,k){n.vx+=(cx-n.x)*0.0016;n.vy+=(cy-n.y)*0.0016;n.vx*=0.92;n.vy*=0.92;if(k===focus){n.x+=(cx-n.x)*0.12;n.y+=(cy-n.y)*0.12;n.vx*=0.5;n.vy*=0.5;}n.x+=n.vx;n.y+=n.vy;});
+        ctx.fillStyle=sun?'#ffce6b':'#7db4ff';ctx.beginPath();ctx.arc(n.x,n.y,sun?n.r+3:n.r,0,7);ctx.fill();});}
+    function step(){var cx=W/2,cy=H/2,i2,j;
+      if(mode==='orbit'){
+        for(i2=0;i2<N;i2++)for(j=i2+1;j<N;j++){var p=nodes[i2],q=nodes[j],dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy+40,d=Math.sqrt(d2),f=Math.min(900/d2,2),ux=dx/d,uy=dy/d;p.vx-=ux*f;p.vy-=uy*f;q.vx+=ux*f;q.vy+=uy*f;}
+        edges.forEach(function(e){var p2=nodes[e.a],q2=nodes[e.b],dx2=q2.x-p2.x,dy2=q2.y-p2.y,d3=Math.sqrt(dx2*dx2+dy2*dy2)+0.01,rest=e.w>1?95:110,f2=(d3-rest)*0.006*e.w,ux2=dx2/d3,uy2=dy2/d3;p2.vx+=ux2*f2;p2.vy+=uy2*f2;q2.vx-=ux2*f2;q2.vy-=uy2*f2;});
+        nodes.forEach(function(n){n.vx+=(cx-n.x)*0.0016;n.vy+=(cy-n.y)*0.0016;n.vx*=0.92;n.vy*=0.92;n.x+=n.vx;n.y+=n.vy;});
+      }else{
+        nodes.forEach(function(n,k){var t=TT[k];n.vx=(t.x-n.x)*0.08+n.vx*0.55;n.vy=(t.y-n.y)*0.08+n.vy*0.55;n.x+=n.vx;n.y+=n.vy;});
+      }
       draw();requestAnimationFrame(step);}
     window.addEventListener('resize',resize);resize();
     if('IntersectionObserver' in window){var run=false;new IntersectionObserver(function(es,ob){if(es[0].isIntersecting&&!run){run=true;ob.disconnect();requestAnimationFrame(step);}}).observe(stage);}else requestAnimationFrame(step);
