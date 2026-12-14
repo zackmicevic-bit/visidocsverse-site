@@ -128,8 +128,9 @@
       "keyword": "citavi alternative offline",
       "minutes": 7,
       "blurb": "Citavi ties your library to Windows-only software and a campus license that expires at graduation. Move to offline-first tools you own outright.",
-      "meta": "Leaving Citavi? Keep your PDFs and citations on your PC with an offline-first alternative. Migrate before your campus license expires. Start your trial today.",
-      "published": false
+      "meta": "Leaving Citavi? Keep your PDFs and citations on your PC with an offline-first alternative. Migrate before your campus license expires. Start your trial.",
+      "published": true,
+      "publishedDate": "2026-12-14"
     }
   ]
 }

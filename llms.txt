@@ -29,6 +29,8 @@
 
 ### Tool Migrations
 
+- Citavi Alternative That Works Offline: Migration Guide :: https://visidocsverse.com/articles/citavi-alternative-offline :: Leaving Citavi? Keep your PDFs and citations on your PC with an offline-first alternative. Migrate before your campus license expires. Start your trial.
+
 - Paperpile Alternative That Works Offline: Migration Guide :: https://visidocsverse.com/articles/paperpile-alternative-offline :: Leaving Paperpile? Keep PDFs and citations on your PC with an offline-first alternative. Migrate out of Google Drive. Start your trial today.
 
 - EndNote Alternative That Works Offline: A Migration Guide :: https://visidocsverse.com/articles/endnote-alternative-offline :: Leaving EndNote? Move to an offline-first alternative that keeps your PDFs and citations on your PC. Migrate without the cloud. Start your trial today.
