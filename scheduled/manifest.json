@@ -119,6 +119,17 @@
       "meta": "Leaving Paperpile? Keep PDFs and citations on your PC with an offline-first alternative. Migrate out of Google Drive. Start your trial today.",
       "published": true,
       "publishedDate": "2026-12-11"
+    },
+    {
+      "date": "2026-12-10",
+      "slug": "citavi-alternative-offline",
+      "file": "scheduled/2026-12-10-citavi-alternative-offline.html",
+      "title": "Citavi Alternative That Works Offline: Migration Guide",
+      "keyword": "citavi alternative offline",
+      "minutes": 7,
+      "blurb": "Citavi ties your library to Windows-only software and a campus license that expires at graduation. Move to offline-first tools you own outright.",
+      "meta": "Leaving Citavi? Keep your PDFs and citations on your PC with an offline-first alternative. Migrate before your campus license expires. Start your trial today.",
+      "published": false
     }
   ]
 }

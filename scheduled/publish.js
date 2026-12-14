@@ -39,6 +39,7 @@ fs.writeFileSync(articlePath, page);
 // the keyword lives in <title>, <h1> and the slug only, per editorial policy).
 const CLUSTERS = {
   'mendeley-alternatives-offline': ['Tool migrations &amp; comparisons', 'Migration off Mendeley'],
+  'citavi-alternative-offline': ['Tool migrations &amp; comparisons', 'Migration off Citavi'],
   'endnote-alternative-offline': ['Tool migrations &amp; comparisons', 'Migration off EndNote'],
   'paperpile-alternative-offline': ['Tool migrations &amp; comparisons', 'Migration off Paperpile'],
   'zotero-alternatives-visual-learners': ['Tool migrations &amp; comparisons', 'Visual-learner setup'],
