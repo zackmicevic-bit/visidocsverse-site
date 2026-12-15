@@ -131,6 +131,18 @@
       "meta": "Leaving Citavi? Keep your PDFs and citations on your PC with an offline-first alternative. Migrate before your campus license expires. Start your trial.",
       "published": true,
       "publishedDate": "2026-12-14"
+    },
+    {
+      "date": "2026-12-11",
+      "slug": "zotero-vs-obsidian-for-research",
+      "file": "scheduled/2026-12-11-zotero-vs-obsidian-for-research.html",
+      "title": "Zotero vs. Obsidian for Research: Which One Actually Works?",
+      "keyword": "zotero vs obsidian for research",
+      "minutes": 7,
+      "blurb": "Zotero files, Obsidian thinks — but neither shows you the shape of 500 papers. Use the warehouse-workshop split, then read the whole corpus as one navigable map.",
+      "meta": "Struggling with Zotero vs Obsidian for research? Learn the real difference between reference management and synthesis, and how to bridge the two, offline.",
+      "published": true,
+      "publishedDate": "2026-12-15"
     }
   ]
 }
