@@ -143,6 +143,17 @@
       "meta": "Struggling with Zotero vs Obsidian for research? Learn the real difference between reference management and synthesis, and how to bridge the two, offline.",
       "published": true,
       "publishedDate": "2026-12-15"
+    },
+    {
+      "date": "2026-12-16",
+      "slug": "make-scanned-documents-searchable-offline-windows",
+      "file": "scheduled/2026-12-16-make-scanned-documents-searchable-offline-windows.html",
+      "title": "Make Scanned Documents Searchable Offline on Windows",
+      "keyword": "make scanned documents searchable offline Windows",
+      "minutes": 8,
+      "blurb": "Import scanned images or PDFs, use local OCR to find their text in your library, and keep the original scan intact.",
+      "meta": "Make scanned PDFs and image files searchable offline on Windows with local OCR, verify recognized text, and keep the original scan intact.",
+      "published": false
     }
   ]
 }

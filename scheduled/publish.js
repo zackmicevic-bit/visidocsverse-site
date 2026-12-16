@@ -51,6 +51,7 @@ const CLUSTERS = {
   'manage-bibtex-files-offline-windows': ['Academic &amp; doctoral systems', 'BibTeX &amp; LaTeX workflow'],
   'organize-literature-review-offline': ['Academic &amp; doctoral systems', 'Literature review system'],
   'track-document-views-offline': ['Offline &amp; security workflows', 'Private reading history'],
+  'make-scanned-documents-searchable-offline-windows': ['Offline &amp; security workflows', 'Local OCR &amp; text discovery'],
 };
 const hubPath = path.join(ROOT, 'articles.html');
 const hub = fs.readFileSync(hubPath, 'utf8');
