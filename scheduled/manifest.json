@@ -153,7 +153,8 @@
       "minutes": 8,
       "blurb": "Import scanned images or PDFs, use local OCR to find their text in your library, and keep the original scan intact.",
       "meta": "Make scanned PDFs and image files searchable offline on Windows with local OCR, verify recognized text, and keep the original scan intact.",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-16"
     }
   ]
 }
