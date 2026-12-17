@@ -43,6 +43,8 @@
 
 ### Offline & Security Workflows
 
+- Organize Audit Evidence Documents on Windows :: https://visidocsverse.com/articles/organize-audit-evidence-documents-windows :: Organize audit evidence on Windows with frozen exhibit names, a followable index, local search over scans, and verified backups. Start your free trial.
+
 - Make Scanned Documents Searchable Offline on Windows :: https://visidocsverse.com/articles/make-scanned-documents-searchable-offline-windows :: Make scanned PDFs and image files searchable offline on Windows with local OCR, verify recognized text, and keep the original scan intact.
 
 - How to Track Document Views Offline Without the Cloud :: https://visidocsverse.com/articles/track-document-views-offline :: Track document views offline without the cloud: resume reading instantly and keep history on your PC. Private by design. Start your trial today.

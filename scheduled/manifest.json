@@ -155,6 +155,18 @@
       "meta": "Make scanned PDFs and image files searchable offline on Windows with local OCR, verify recognized text, and keep the original scan intact.",
       "published": true,
       "publishedDate": "2026-12-16"
+    },
+    {
+      "date": "2026-12-17",
+      "slug": "organize-audit-evidence-documents-windows",
+      "file": "scheduled/2026-12-17-organize-audit-evidence-documents-windows.html",
+      "title": "Organize Audit Evidence Documents on Windows",
+      "keyword": "organize audit evidence documents on Windows",
+      "minutes": 8,
+      "blurb": "Invoices, approvals and exports, filed once with an index an auditor can follow — and produced in minutes, offline.",
+      "meta": "Organize audit evidence on Windows with frozen exhibit names, a followable index, local search over scans, and verified backups. Start your free trial.",
+      "published": true,
+      "publishedDate": "2026-12-17"
     }
   ]
 }
