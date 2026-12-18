@@ -53,6 +53,7 @@ const CLUSTERS = {
   'track-document-views-offline': ['Offline &amp; security workflows', 'Private reading history'],
   'make-scanned-documents-searchable-offline-windows': ['Offline &amp; security workflows', 'Local OCR &amp; text discovery'],
   'organize-audit-evidence-documents-windows': ['Offline &amp; security workflows', 'Evidence &amp; audit filing'],
+  'how-to-replace-nested-folders-for-research-documents': ['Offline &amp; security workflows', 'Replacing deep folder trees'],
 };
 const hubPath = path.join(ROOT, 'articles.html');
 const hub = fs.readFileSync(hubPath, 'utf8');
