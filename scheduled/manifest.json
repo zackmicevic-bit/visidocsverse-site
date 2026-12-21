@@ -179,6 +179,18 @@
       "meta": "Replace nested folders without moving originals: freeze the tree, import by project, and find research by content, tags and themes, offline. Free trial.",
       "published": true,
       "publishedDate": "2026-12-18"
+    },
+    {
+      "date": "2026-12-21",
+      "slug": "find-duplicate-pdfs-offline-windows",
+      "file": "scheduled/2026-12-21-find-duplicate-pdfs-offline-windows.html",
+      "title": "Find Duplicate PDFs Offline: Clean Up Your Library",
+      "keyword": "find duplicate PDFs offline",
+      "minutes": 8,
+      "blurb": "Same paper, four copies, three folders. Find exact and near duplicates offline, keep the annotated original, delete with proof.",
+      "meta": "Find duplicate PDFs offline on Windows: exact hashes, near-duplicate scans, and a safe delete checklist. Start your free 21-day trial.",
+      "published": true,
+      "publishedDate": "2026-12-21"
     }
   ]
 }

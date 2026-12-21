@@ -43,6 +43,7 @@
 
 ### Offline & Security Workflows
 
+- Find Duplicate PDFs Offline: Clean Up Your Library :: https://visidocsverse.com/articles/find-duplicate-pdfs-offline-windows :: Find duplicate PDFs offline on Windows: exact hashes, near-duplicate scans, and a safe delete checklist. Start your free 21-day trial.
 - How to Replace Nested Folders for Research Documents :: https://visidocsverse.com/articles/how-to-replace-nested-folders-for-research-documents :: Replace nested folders without moving originals: freeze the tree, import by project, and find research by content, tags and themes, offline. Free trial.
 
 - Organize Audit Evidence Documents on Windows :: https://visidocsverse.com/articles/organize-audit-evidence-documents-windows :: Organize audit evidence on Windows with frozen exhibit names, a followable index, local search over scans, and verified backups. Start your free trial.
