@@ -191,6 +191,18 @@
       "meta": "Find duplicate PDFs offline on Windows: exact hashes, near-duplicate scans, and a safe delete checklist. Start your free 21-day trial.",
       "published": true,
       "publishedDate": "2026-12-21"
+    },
+    {
+      "date": "2026-12-22",
+      "slug": "rename-pdf-files-offline-windows",
+      "file": "scheduled/2026-12-22-rename-pdf-files-offline-windows.html",
+      "title": "Rename PDF Files Offline on Windows: A Safe Batch Method",
+      "keyword": "rename pdf files offline",
+      "minutes": 8,
+      "blurb": "Download folders were never a naming system. Preview every Author-Year-slug rename, hash before and after, keep an undo log — all offline.",
+      "meta": "Rename PDF files offline on Windows: preview-first batches, Author-Year-slug names, hashes, and an undo log. Start your free trial.",
+      "published": true,
+      "publishedDate": "2026-12-22"
     }
   ]
 }

@@ -43,6 +43,8 @@
 
 ### Offline & Security Workflows
 
+- Rename PDF Files Offline on Windows: A Safe Batch Method :: https://visidocsverse.com/articles/rename-pdf-files-offline-windows :: Rename PDF files offline on Windows: preview-first batches, Author-Year-slug names, hashes, and an undo log. Start your free trial.
+
 - Find Duplicate PDFs Offline: Clean Up Your Library :: https://visidocsverse.com/articles/find-duplicate-pdfs-offline-windows :: Find duplicate PDFs offline on Windows: exact hashes, near-duplicate scans, and a safe delete checklist. Start your free 21-day trial.
 - How to Replace Nested Folders for Research Documents :: https://visidocsverse.com/articles/how-to-replace-nested-folders-for-research-documents :: Replace nested folders without moving originals: freeze the tree, import by project, and find research by content, tags and themes, offline. Free trial.
 

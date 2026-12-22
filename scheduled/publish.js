@@ -55,6 +55,7 @@ const CLUSTERS = {
   'organize-audit-evidence-documents-windows': ['Offline &amp; security workflows', 'Evidence &amp; audit filing'],
   'how-to-replace-nested-folders-for-research-documents': ['Offline &amp; security workflows', 'Replacing deep folder trees'],
   'find-duplicate-pdfs-offline-windows': ['Offline &amp; security workflows', 'Duplicate-file cleanup'],
+  'rename-pdf-files-offline-windows': ['Offline &amp; security workflows', 'Batch renaming &amp; file identity'],
 };
 const hubPath = path.join(ROOT, 'articles.html');
 const hub = fs.readFileSync(hubPath, 'utf8');
