@@ -203,6 +203,18 @@
       "meta": "Rename PDF files offline on Windows: preview-first batches, Author-Year-slug names, hashes, and an undo log. Start your free trial.",
       "published": true,
       "publishedDate": "2026-12-22"
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "backup-pdf-library-offline-windows",
+      "file": "scheduled/2026-12-23-backup-pdf-library-offline-windows.html",
+      "title": "Back Up Your PDF Library Offline on Windows",
+      "keyword": "back up pdf library offline",
+      "minutes": 8,
+      "blurb": "A copied folder is a hope, not a backup. Dated offline generations, per-file hashes and a rehearsed restore test — recovery you have already proved.",
+      "meta": "Back up your PDF library offline on Windows: dated copies on a second drive, hash checks, and a restore test that proves recovery. Free trial.",
+      "published": true,
+      "publishedDate": "2026-12-23"
     }
   ]
 }
