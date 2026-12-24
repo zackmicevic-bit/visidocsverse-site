@@ -43,6 +43,8 @@
 
 ### Offline & Security Workflows
 
+- Merge and Split PDF Files Offline on Windows :: https://visidocsverse.com/articles/merge-and-split-pdf-files-offline-windows :: Merge and split PDF files offline on Windows: combine chapters in order or break one file into parts, then verify pages, order and bookmarks. Free trial.
+
 - Back Up Your PDF Library Offline on Windows :: https://visidocsverse.com/articles/backup-pdf-library-offline-windows :: Back up your PDF library offline on Windows: dated copies on a second drive, hash checks, and a restore test that proves recovery. Free trial.
 
 - Rename PDF Files Offline on Windows: A Safe Batch Method :: https://visidocsverse.com/articles/rename-pdf-files-offline-windows :: Rename PDF files offline on Windows: preview-first batches, Author-Year-slug names, hashes, and an undo log. Start your free trial.

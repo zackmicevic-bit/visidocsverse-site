@@ -215,6 +215,18 @@
       "meta": "Back up your PDF library offline on Windows: dated copies on a second drive, hash checks, and a restore test that proves recovery. Free trial.",
       "published": true,
       "publishedDate": "2026-12-23"
+    },
+    {
+      "date": "2026-12-24",
+      "slug": "merge-and-split-pdf-files-offline-windows",
+      "file": "scheduled/2026-12-24-merge-and-split-pdf-files-offline-windows.html",
+      "title": "Merge and Split PDF Files Offline on Windows",
+      "keyword": "merge and split pdf files offline",
+      "minutes": 8,
+      "blurb": "Chapters in the wrong order, one file too big to share. Merge ordered parts and split at chapter seams — ledger first, verified pages after, all offline.",
+      "meta": "Merge and split PDF files offline on Windows: combine chapters in order or break one file into parts, then verify pages, order and bookmarks. Free trial.",
+      "published": true,
+      "publishedDate": "2026-12-24"
     }
   ]
 }
