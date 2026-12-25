@@ -58,6 +58,7 @@ const CLUSTERS = {
   'rename-pdf-files-offline-windows': ['Offline &amp; security workflows', 'Batch renaming &amp; file identity'],
   'backup-pdf-library-offline-windows': ['Offline &amp; security workflows', 'Backup &amp; restore verification'],
   'merge-and-split-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF merging &amp; splitting'],
+  'compress-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF compression'],
 };
 const hubPath = path.join(ROOT, 'articles.html');
 const hub = fs.readFileSync(hubPath, 'utf8');

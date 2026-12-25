@@ -227,6 +227,18 @@
       "meta": "Merge and split PDF files offline on Windows: combine chapters in order or break one file into parts, then verify pages, order and bookmarks. Free trial.",
       "published": true,
       "publishedDate": "2026-12-24"
+    },
+    {
+      "date": "2026-12-25",
+      "slug": "compress-pdf-files-offline-windows",
+      "file": "scheduled/2026-12-25-compress-pdf-files-offline-windows.html",
+      "title": "Compress PDF Files Offline on Windows",
+      "keyword": "compress pdf files offline",
+      "minutes": 8,
+      "blurb": "Too big to email, too slow to sync. Shrink PDFs offline with a quality ladder — lossless first, image settings second — and prove every page still reads.",
+      "meta": "Compress PDF files offline on Windows: shrink big PDFs with a quality ladder, verify readability, and keep originals intact. Free trial.",
+      "published": true,
+      "publishedDate": "2026-12-25"
     }
   ]
 }
