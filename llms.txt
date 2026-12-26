@@ -43,6 +43,8 @@
 
 ### Offline & Security Workflows
 
+- Password Protect PDF Files Offline on Windows :: https://visidocsverse.com/articles/password-protect-pdf-files-offline-windows :: Password protect PDF files offline on Windows: encrypt with user and owner passwords, set permissions, and verify the file still opens. Free trial.
+
 - Compress PDF Files Offline on Windows :: https://visidocsverse.com/articles/compress-pdf-files-offline-windows :: Compress PDF files offline on Windows: shrink big PDFs with a quality ladder, verify readability, and keep originals intact. Free trial.
 
 - Merge and Split PDF Files Offline on Windows :: https://visidocsverse.com/articles/merge-and-split-pdf-files-offline-windows :: Merge and split PDF files offline on Windows: combine chapters in order or break one file into parts, then verify pages, order and bookmarks. Free trial.

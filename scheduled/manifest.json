@@ -239,6 +239,18 @@
       "meta": "Compress PDF files offline on Windows: shrink big PDFs with a quality ladder, verify readability, and keep originals intact. Free trial.",
       "published": true,
       "publishedDate": "2026-12-25"
+    },
+    {
+      "date": "2026-12-26",
+      "slug": "password-protect-pdf-files-offline-windows",
+      "file": "scheduled/2026-12-26-password-protect-pdf-files-offline-windows.html",
+      "title": "Password Protect PDF Files Offline on Windows",
+      "keyword": "password protect pdf files offline",
+      "minutes": 8,
+      "blurb": "A PDF headed to a portal, a client, or a shared drive deserves a lock you control. Encrypt offline with separate user and owner passwords — and prove the reopen before you send it.",
+      "meta": "Password protect PDF files offline on Windows: encrypt with user and owner passwords, set permissions, and verify the file still opens. Free trial.",
+      "published": true,
+      "publishedDate": "2026-12-26"
     }
   ]
 }
