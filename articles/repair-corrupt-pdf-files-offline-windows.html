@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair Corrupt PDF Files Offline on Windows</title>
+<meta name="description" content="Repair corrupt PDF files offline on Windows: diagnose structure errors, rebuild a clean copy with qpdf or Ghostscript, and verify pages. Free trial.">
+<link rel="canonical" href="https://visidocsverse.com/articles/repair-corrupt-pdf-files-offline-windows">
+<link rel="alternate" hreflang="en" href="https://visidocsverse.com/articles/repair-corrupt-pdf-files-offline-windows">
+<link rel="alternate" hreflang="x-default" href="https://visidocsverse.com/articles/repair-corrupt-pdf-files-offline-windows">
+<meta property="og:title" content="Repair Corrupt PDF Files Offline on Windows">
+<meta property="og:url" content="https://visidocsverse.com/articles/repair-corrupt-pdf-files-offline-windows">
+<meta property="og:image" content="https://user.uploads.dev/file/1004514d8f2c3f732617b46fa0b06702.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Repair corrupt PDF files offline on Windows: diagnose structure errors, rebuild a clean copy with qpdf or Ghostscript, and verify pages. Free trial.">
+<meta property="og:type" content="article">
+<link rel="icon" href="https://user.uploads.dev/file/d3fafab83015367c8e11dd9ec7d31a41.png">
+<style>
+:root{
+  --bg:#0a0e16; --bg2:#0e1422; --panel:#121a2b; --panel2:#16203280;
+  --ink:#eef2fb; --mut:#9aa7c2; --dim:#6b7791;
+  --gold:#ffce6b; --gold2:#f5b83f; --goldink:#2a1f08;
+  --blue:#7db4ff; --cyan:#7ef0d4; --rose:#ff9db1; --violet:#c4a8ff;
+  --line:rgba(255,206,107,.22); --line2:rgba(125,180,255,.16);
+  --r:16px; --max:1120px;
+  --shadow:0 24px 70px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2742 0%,transparent 60%),radial-gradient(900px 500px at 10% 0%,#231d3a 0%,transparent 55%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,14,22,.78);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-in{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:14px;text-decoration:none}
+.brand .mk{width:30px;height:30px;border-radius:9px;background:#14161c;border:1px solid rgba(255,255,255,.16);object-fit:contain;padding:2px}
+footer .fmark{width:22px;height:22px;border-radius:6px;vertical-align:-5px;margin-right:2px}
+section.block,#top{scroll-margin-top:70px}
+.nav-links{display:flex;gap:20px;margin-left:18px;font-size:14px;color:var(--mut)}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--ink)}
+.nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+.btn-gold{background:linear-gradient(180deg,#ffdf9a 0%,#ffc93e 45%,#dd8f0e 100%);color:#160e00;font-weight:800;letter-spacing:.02em;border:1px solid rgba(112,72,6,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 3px rgba(255,201,62,.28),0 10px 34px rgba(221,143,14,.6);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 0 0 4px rgba(255,201,62,.38),0 14px 42px rgba(221,143,14,.7)}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+.micro{font-size:12.5px;color:var(--mut)}
+/* DOC */
+.doc{max-width:760px;margin:0 auto;padding:56px 24px 72px}
+.doc h1{font-size:clamp(32px,4.5vw,46px);margin:14px 0 6px;line-height:1.08;letter-spacing:-.02em}
+.doc .date{color:var(--dim);font-size:13.5px;margin:0 0 18px}
+.doc h2{font-size:21px;margin:34px 0 10px;color:var(--ink);scroll-margin-top:80px}
+.doc h3{font-size:17px;margin:22px 0 8px;color:var(--ink)}
+.doc p,.doc li{color:var(--mut);font-size:15.5px;line-height:1.75}
+.doc p{margin:0 0 12px}
+.doc ul,.doc ol{margin:0 0 14px;padding-left:22px}
+.doc li{margin:6px 0}
+.doc a{color:var(--gold)}.doc a.btn-gold{color:#160e00}
+.eyebrow{font-size:12px;letter-spacing:.22em;font-weight:800;color:var(--gold);text-transform:uppercase}
+.takeaways{background:rgba(255,206,107,.07);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0 8px}
+.takeaways h2{margin:0 0 8px;font-size:17px}
+.takeaways ul{margin:0;padding-left:20px}
+.toc{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px;margin:18px 0 6px}
+.toc b{color:var(--ink);font-size:13.5px}
+.toc ul{margin:8px 0 0;padding-left:20px}
+.gridtable{width:100%;border-collapse:collapse;margin:14px 0}
+.gridtable th,.gridtable td{border:1px solid rgba(255,255,255,.12);padding:10px 12px;text-align:left;vertical-align:top;font-size:14.5px;line-height:1.6}
+.gridtable th{color:var(--ink);background:rgba(255,255,255,.03)}
+.ctabox{background:linear-gradient(180deg,#1a2338,#0f1626);border:1.5px solid rgba(255,206,107,.55);border-radius:18px;padding:28px;text-align:center;margin-top:30px}.ctabox .btn-gold{font-size:17px;padding:15px 38px}
+.ctabox h2{margin-top:8px}
+.sub{color:var(--mut);font-size:17px;line-height:1.65;max-width:68ch;margin:0}
+.backlink{display:inline-block;margin-top:8px}
+footer{border-top:1px solid rgba(255,255,255,.07);padding:26px 0 40px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer .fl{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer .fl a{color:var(--mut);font-size:13px;text-underline-offset:3px;white-space:nowrap}
+footer .fl a:hover{color:var(--ink)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .nav-cta .btn-ghost{display:none}
+  .nav-links{display:none}
+  .doc{padding:44px 20px 60px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Repair Corrupt PDF Files Offline on Windows","description":"Repair corrupt PDF files offline on Windows: diagnose structure errors, rebuild a clean copy with qpdf or Ghostscript, and verify pages. Free trial.","mainEntityOfPage":"https://visidocsverse.com/articles/repair-corrupt-pdf-files-offline-windows","author":{"@type":"Organization","name":"VisiDocsverse","url":"https://visidocsverse.com/"},"publisher":{"@type":"Organization","name":"VisiDocsverse"},"datePublished":"2026-12-28","dateModified":"2026-12-28","proficiencyLevel":"Beginner","citation":["https://qpdf.readthedocs.io/en/stable/","https://ghostscript.readthedocs.io/en/latest/","https://www.loc.gov/preservation/digital/formats/fdd/fdd000277.shtml","https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash"],"about":"PDF repair & recovery"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I repair a corrupt PDF offline on Windows without uploading it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Diagnose with qpdf --check, rebuild a clean copy with qpdf (or Ghostscript's pdfwrite device), then verify the output on your PC. Both tools run locally with no sign-in or upload. Work on a copy, hash the original with Get-FileHash before and after, and send nothing to a website that promises to 'fix' the file."}},{"@type":"Question","name":"What do qpdf --check exit codes tell me?","acceptedAnswer":{"@type":"Answer","text":"qpdf documents four exit codes: 0 means no errors or warnings were found (syntactic correctness), 1 is not used, 2 means errors were found and the file was not processed, and 3 means warnings were found without errors. A file with no errors may still have errors in stream data content or constructs that do not conform to the PDF specification, so --check is a first signal, not a certificate of content."}},{"@type":"Question","name":"Why should I avoid --replace-input and --ignore-xref-streams when repairing?","acceptedAnswer":{"@type":"Answer","text":"--replace-input overwrites the input file: qpdf saves a .~qpdf-orig backup only when warnings occur and leaves the input untouched only on errors, so it is no substitute for your own copy. --ignore-xref-streams makes qpdf skip cross-reference streams and fall back to embedded tables or recovery; qpdf calls it almost never desirable, useful mainly when testing hybrid files. Both are documented for narrow cases, not routine repair."}},{"@type":"Question","name":"Can Ghostscript repair a damaged PDF that qpdf refuses to open?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. If a mainstream reader can still render the pages, Ghostscript's pdfwrite device can rebuild a fresh PDF from them: gs -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -o repaired-gs.pdf original.pdf. It re-encodes the document, so search, images, bookmarks and annotations must be checked in the output. qpdf's heuristic cross-reference reconstruction is usually the first attempt; if qpdf exits 2 and no reader can open the pages, neither tool can invent missing page data."}},{"@type":"Question","name":"Is a repaired PDF safe to use as my only copy?","acceptedAnswer":{"@type":"Answer","text":"No. A repaired file is a derived reconstruction, not the original bytes: recovery relies on heuristics that qpdf warns do not work on all files, and a passing --check does not guarantee clean stream content. Keep the damaged original untouched as the copy of record, keep a dated offline backup generation, and treat the rebuilt file as the working copy you verify page by page."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://visidocsverse.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://visidocsverse.com/articles"},{"@type":"ListItem","position":3,"name":"Repair Corrupt PDF Files Offline on Windows","item":"https://visidocsverse.com/articles/repair-corrupt-pdf-files-offline-windows"}]}]}
+</script>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/"><img class="mk" src="https://user.uploads.dev/file/b93761de2d015e095c3c609bbd6d32b6.png" alt="VisiDocsverse logo" width="30" height="30"> VISIDOCSVERSE</a>
+  <div class="nav-links">
+    <a href="/#motion">How it works</a><a href="/#features">Features</a><a href="/#views">Views</a><a href="/#offline">Offline</a><a href="/#pricing">Pricing</a><a href="/#install">How to install</a><a href="/#faq">FAQ</a><a href="/tutorials">Tutorials</a>
+  </div>
+  <div class="nav-cta">
+    <a class="btn btn-ghost btn-sm" href="/#views">See it in action</a>
+    <a class="btn btn-gold btn-sm" href="https://dodo.pe/visidocsverse" target="_blank" rel="noopener">Get VisiDocsverse</a>
+  </div>
+</div></nav>
+
+<main class="doc">
+<div class="eyebrow">Offline &amp; security workflows</div>
+<h1>Repair Corrupt PDF Files Offline on Windows</h1>
+<p class="date">By the VisiDocsverse team · Published 2026-12-28 · Reviewed under our <a href="/editorial">Editorial Policy</a></p>
+<p>Repair corrupt PDF files offline on Windows by checking the structure with qpdf, rebuilding a clean copy with qpdf or Ghostscript, and proving that pages, text and bookmarks survived before you file it. Work on a copy, hash the original first, and never upload a damaged document to a website.</p>
+<div class="takeaways"><h2>Key takeaways</h2><ul>
+<li>Work on a <b style="color:var(--ink)">copy</b> in a separate folder. Hash the source with Get-FileHash (SHA-256) before and after: identical digests prove the original stayed the copy of record.</li>
+<li>Diagnose first with <b style="color:var(--ink)">qpdf --check</b>: exit 0 means syntactic correctness, 2 means errors with the file unprocessed, 3 means warnings only. A clean check still does not certify stream data content.</li>
+<li>Rebuild rather than patch: plain <b style="color:var(--ink)">qpdf original.pdf repaired.pdf</b> writes a fresh structure and lets qpdf's cross-reference reconstruction run; Ghostscript's <b style="color:var(--ink)">pdfwrite</b> is the second route when a reader can still show the pages.</li>
+<li>Leave the safety switches alone: <b style="color:var(--ink)">--replace-input</b>, <b style="color:var(--ink)">--ignore-xref-streams</b>, <b style="color:var(--ink)">--warning-exit-0</b> and <b style="color:var(--ink)">--no-warn</b> are documented for narrow cases, not routine recovery.</li>
+<li>Prove the output: page counts, a known phrase, rendered sample pages, images, bookmarks and annotations, a fresh --check, and re-hashed originals. Keep the frozen <b style="color:var(--ink)">Author-Year-slug.pdf</b> naming convention for the working copy you file.</li>
+</ul></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul>
+<li><a href="#quick-answer">The quick answer</a></li>
+<li><a href="#why">Why do PDFs break, and what can offline repair actually recover?</a></li>
+<li><a href="#diagnose">How do you diagnose a damaged PDF before touching it?</a></li>
+<li><a href="#rebuild">How do you rebuild a clean copy with qpdf?</a></li>
+<li><a href="#ghostscript">How do you use Ghostscript as the second recovery route?</a></li>
+<li><a href="#verify">How do you prove the repaired copy is complete and readable?</a></li>
+<li><a href="#mistakes">Three repair habits to retire</a></li>
+<li><a href="#benchmarks">Benchmarks: the repair ledger</a></li>
+<li><a href="#series">Where this guide fits in the series</a></li>
+<li><a href="#faq">FAQ: repairing corrupt PDFs offline</a></li>
+<li><a href="#references">References</a></li>
+<li><a href="#methodology">Methodology</a></li>
+</ul></nav>
+<h2 id="quick-answer">The quick answer</h2>
+<p>Four steps, in order. <b style="color:var(--ink)">Freeze:</b> hash the original with Get-FileHash (SHA-256) and copy it into a working folder — repair never writes to the original. <b style="color:var(--ink)">Diagnose:</b> run <code>qpdf --check</code> and read the exit code and warnings. <b style="color:var(--ink)">Rebuild:</b> let qpdf write a clean structure to a new filename, or use Ghostscript's pdfwrite device if a reader can still render the pages. <b style="color:var(--ink)">Prove:</b> compare page counts, search a known phrase, inspect images, bookmarks and annotations, run --check on the output, and re-hash the original. Keep a dated backup generation (see <a href="/articles/backup-pdf-library-offline-windows">Back Up Your PDF Library Offline on Windows</a>) before you start; a rebuild is a derived copy, never a replacement for your archive.</p>
+<h2 id="why">Why do PDFs break, and what can offline repair actually recover?</h2>
+<p>A PDF is not a single flat block of text. The Library of Congress format description notes the <code>%PDF-1.7</code> header, a trailer/footer whose Root entry locates the document Catalog, and incremental updates that append changes to the end of the file — which is why important cross-reference information typically appears at the end unless the file is linearized, putting the Catalog up front. It also lists what a PDF can carry: text, images, graphics, multimedia, annotations, metadata, hypertext links and bookmarks.</p>
+<p>Damage usually hits that scaffolding: an interrupted download, a truncated email attachment, a half-finished sync, a failed incremental save or a bad sector on a drive. The page objects may still be inside the file while the map that points to them is broken. That is what offline repair can recover — a clean structural rewrite of a file whose content is still present. It cannot invent a page whose bytes were never written, restore a lost password, or add a text layer to scanned images. Those are separate jobs: OCR, backup, deduplication, renaming and page surgery each have their own workflows. This guide owns one narrower promise: rebuilding a damaged PDF's structure locally, on Windows, without sending the file to a website, and proving what survived.</p>
+<h2 id="diagnose">How do you diagnose a damaged PDF before touching it?</h2>
+<p>Start with a read-only check on the untouched source in a working folder:</p>
+<pre>Get-FileHash .\thesis.pdf -Algorithm SHA256
+qpdf --check thesis.pdf</pre>
+<ul>
+<li><b style="color:var(--ink)">Read the exit code, not just the prose.</b> qpdf documents four codes: 0 = no errors or warnings found, 1 = not used, 2 = errors found and the file was not processed, 3 = warnings found without errors. Exit 0 indicates syntactic correctness of the PDF file; qpdf writes nothing to standard error when everything is valid.</li>
+<li><b style="color:var(--ink)">Do not mistake syntax for content.</b> qpdf's own note is explicit: a file for which --check reports no errors may still have errors in stream data content or contain constructs that do not conform to the PDF specification. Treat --check as a triage signal, then verify the pages themselves.</li>
+<li><b style="color:var(--ink)">Keep warnings visible.</b> Exit 3 means qpdf found problems but proceeded; read every warning line before deciding whether the output is acceptable. --warning-exit-0 changes exit 3 to 0 and, combined with --no-warn, suppresses warnings completely — useful only when you already know what you are silencing.</li>
+<li><b style="color:var(--ink)">Encrypted sources need their password.</b> For a file you are entitled to open, pass <code>--password=PASSWORD</code> to --check (or <code>-sPDFPassword=PASSWORD</code> for Ghostscript). An unknown password is not a repair problem; neither tool can reconstruct what it cannot decrypt.</li>
+</ul>
+<p>Also open the file in a mainstream reader. If it renders pages despite qpdf's warnings, you have a second recovery path (Ghostscript below). If no reader can open it and qpdf returns exit 2, you may be looking at missing page data rather than a broken index — note that honestly in the ledger instead of hunting for a magic switch.</p>
+<h2 id="rebuild">How do you rebuild a clean copy with qpdf?</h2>
+<p>The primary local route is a plain rewrite to a <b>new filename</b>:</p>
+<pre>qpdf original.pdf repaired.pdf
+qpdf --check repaired.pdf</pre>
+<ul>
+<li><b style="color:var(--ink)">Why a plain rewrite helps.</b> qpdf documents that with no options its output is functionally identical to the input but structurally reorganized, with orphaned objects removed. That rewrite is what clears a damaged cross-reference table while preserving the objects it can still read.</li>
+<li><b style="color:var(--ink)">Recovery is automatic — and heuristic.</b> qpdf's --suppress-recovery option exists to <em>prevent</em> it from reconstructing the cross-reference table when object reads fail; its documentation says recovery is triggered by a variety of situations, is usually successful, and uses heuristics that do not work on all files. Leave recovery enabled for a damaged file, and judge the result by the verification step, not by hope.</li>
+<li><b style="color:var(--ink)">Optional linearization.</b> <code>qpdf --linearize original.pdf repaired.pdf</code> creates a web-optimized file that compliant readers can begin displaying before the full download completes — relevant when the original's cross-reference information sat at the tail. It is a formatting choice, not a repair switch; run --check on the result either way.</li>
+<li><b style="color:var(--ink)">Two flags to keep out of routine repair.</b> <code>--replace-input</code> overwrites the input file: qpdf saves <code>infilename.~qpdf-orig</code> only if there were warnings and leaves the input untouched only on errors, which is no substitute for your own copy. <code>--ignore-xref-streams</code> skips cross-reference streams and falls back to embedded tables or recovery; qpdf calls it “almost never desirable” outside testing hybrid files.</li>
+</ul>
+<p>Keep the working copy under a frozen, scan-friendly name — <code>Author-Year-slug.pdf</code>, the same fields as <code>YYYY_FirstAuthor_ShortTitle</code> — only after it passes verification. Importing the verified copy into VisiDocsverse afterwards is a reading step, not the repair: the imported body lets you check the pages and search the recovered text, while the original bytes stay filed and hashed.</p>
+<h2 id="ghostscript">How do you use Ghostscript as the second recovery route?</h2>
+<p>When a reader can still display the damaged file's pages but qpdf cannot reconstruct its structure, Ghostscript's pdfwrite device can write a fresh PDF from those pages:</p>
+<pre>gs -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -o repaired-gs.pdf original.pdf</pre>
+<ul>
+<li><b style="color:var(--ink)">The switches, as documented.</b> Ghostscript's usage guide shows <code>-dSAFER</code>, <code>-dBATCH</code>, <code>-dNOPAUSE</code>, <code>-sDEVICE=pdfwrite</code> and <code>-o</code> for non-interactive output to a named file. For a password-protected source you are entitled to open, it documents <code>-sPDFPassword=password</code>.</li>
+<li><b style="color:var(--ink)">This is a rewrite, not a patch.</b> pdfwrite re-encodes the document. Searchable text, images, bookmarks, annotations and metadata must be checked in the output rather than assumed — do not treat a successful command as proof that the features came across intact.</li>
+<li><b style="color:var(--ink)">Make font substitution fail loud if it matters.</b> Ghostscript documents <code>-dPDFSTOPONERROR</code> for production workflows that want a PDF with missing CIDFonts to error instead of silently using a fallback font; combining it with <code>-dPDFNOCIDFALLBACK</code> is the documented strict combination.</li>
+</ul>
+<p>Try qpdf first on structural damage because it reorganizes the file without re-encoding pages. Reach for Ghostscript when a reader can still reach the content and qpdf's heuristics do not. Both write to new names in the working folder; neither touches the hashed original.</p>
+<h2 id="verify">How do you prove the repaired copy is complete and readable?</h2>
+<p>A repair is only as good as its verification. Check the rebuilt file in a fresh reader window against the original's ledger:</p>
+<ul>
+<li><b style="color:var(--ink)">Structure.</b> Run <code>qpdf --check repaired.pdf</code> and require exit 0 with no warning lines. If qpdf reports warnings on the rebuilt file, record them; do not silence them with --warning-exit-0.</li>
+<li><b style="color:var(--ink)">Page count and order.</b> Compare the reader's page total and the first, middle and last page headings against the pre-damage record (or the intact copy you made before the failure).</li>
+<li><b style="color:var(--ink)">Content features.</b> Search a known phrase, confirm the expected images render, and check bookmarks, annotations, metadata and hypertext links — the feature set the Library of Congress lists for PDF 1.7. Ghostscript's re-encoding makes this check mandatory, not optional.</li>
+<li><b style="color:var(--ink)">Originals untouched.</b> Re-hash the source and match the pre-repair SHA-256 digest. Microsoft's Get-FileHash documentation is the standard here: identical hash values mean identical file contents, and changing even a single character changes the hash. Any mismatch means a tool wrote where it should not have.</li>
+</ul>
+<p>Only when every check passes does the rebuilt file earn a place in your library. Keep both files — the damaged original as the copy of record and the verified rebuild as the working copy — and record the tool, version and warning count beside them. If the source was encrypted, note that qpdf preserves its encryption by default; <code>--decrypt</code> removes it only when you supply the password for a file you are entitled to unlock.</p>
+<h2 id="mistakes">Three repair habits to retire</h2>
+<h3>Repairing in place over your only copy</h3>
+<p>qpdf's <code>--replace-input</code> and a quick “Save” over the original both destroy the evidence before you know whether the rebuild worked. qpdf only saves a <code>.~qpdf-orig</code> side file when warnings occur, and leaves the input untouched on errors — fragile protection for a file you may need to try a second route on. Copy first, hash first, write to a new name, every time.</p>
+<h3>Silencing warnings to get a green exit code</h3>
+<p><code>--warning-exit-0</code> turns exit 3 into exit 0, and <code>--no-warn</code> suppresses the messages. Neither repairs a single byte; they only change what your log says. They have legitimate batch jobs where warnings are expected and triaged separately, but in a recovery they turn the one signal that something is still wrong into a false pass.</p>
+<h3>Treating a reconstructed file as the copy of record</h3>
+<p>qpdf states that its cross-reference recovery uses heuristics that do not work on all files, and that a clean --check can still leave stream content errors. A rebuilt PDF is therefore a derived working copy, not a forensic restoration of the original bytes. Keep the hashed original and a dated offline backup generation; if a page came back wrong, you still have somewhere to go.</p>
+<h2 id="benchmarks">Benchmarks: the repair ledger</h2>
+<p>Do not trust any recovery claim — including this guide's — without your own corpus and conditions. Run this reproducible test on a mid-range Windows 11 laptop (16&nbsp;GB RAM), in airplane mode after setup:</p>
+<ul>
+<li><b style="color:var(--ink)">Corpus.</b> Three real PDFs you own: one born-digital text file, one scanned (image) PDF, and one with bookmarks or annotations. Make a working copy of each, then deliberately truncate the last few kilobytes of each working copy to simulate an interrupted transfer. Keep the intact originals untouched as your reference for page counts, text and bookmarks.</li>
+<li><b style="color:var(--ink)">Offline notes.</b> Disconnect the network. Record OS, qpdf and Ghostscript versions, the exact byte truncation, every --check exit code and warning count, and the output filenames.</li>
+<li><b style="color:var(--ink)">Measure honestly.</b> Report each check with its denominator: “thesis.pdf: 214 pages, 12,400,000 bytes → truncated copy: qpdf --check exit 2 → qpdf rewrite: --check exit 0, 214/214 pages, 3/3 sampled bookmarks, 1 known phrase found, original SHA-256 unchanged” is a report. “Repaired successfully” is not.</li>
+<li><b style="color:var(--ink)">Prove it.</b> For each rebuilt copy, check structure (--check exit 0, warnings recorded), page count, a known phrase, sample rendered pages, images, bookmarks/annotations, and re-hashed originals. Where qpdf fails, repeat with Ghostscript pdfwrite and note which features survived the re-encode. Keep the ledger:</li>
+</ul>
+<pre>repair ledger — date | tool+version | working folder | airplane mode
+file | pages | bytes before | SHA-256 before | simulated fault
+qpdf --check exit code | warnings | rebuilt filename | bytes after
+--check on output | pages matched | phrase searched | images ✓/✗ | bookmarks ✓/✗
+Ghostscript route (if used) | feature deltas | original SHA-256 after | identical?
+filing name | Author-Year-slug.pdf | filed beside untouched original</pre>
+<h3>When this workflow breaks</h3>
+<p>Missing content is the hard ceiling: qpdf reconstructs a cross-reference table from objects that are still present, but it cannot recreate a truncated page stream or a section that never arrived; if qpdf exits 2 and no reader can render the pages, treat the file as incomplete rather than hunting for a stronger flag. False-clean output is the quiet ceiling: qpdf documents that --check exit 0 indicates syntactic correctness but a file may still have errors in stream data content or non-conforming constructs, and that its recovery heuristics “don't work on all files” — which is why page, phrase and feature verification are non-negotiable. Encryption blocks both routes without a password (qpdf's --password, Ghostscript's -sPDFPassword), and heavily damaged encrypted files move into forensic territory rather than routine repair. Ghostscript's rewrite can substitute missing CIDFonts (use -dPDFNOCIDFALLBACK with -dPDFSTOPONERROR to force an error instead), and pdfwrite re-encodes the document, so search, bookmarks and annotations can change even when the page images look right; data whose bytes change can also invalidate signatures tied to the original file. Finally, repair is not deduplication, renaming, backup, OCR or decryption without authorization: it rebuilds structure and leaves those jobs to their own guides. Freeze names after filing (<code>Author-Year-slug.pdf</code>) and keep a dated offline generation of the untouched originals.</p>
+<h2 id="series">Where this guide fits in the series</h2>
+<p>This guide owns structural recovery of a damaged PDF on your own PC — diagnose, rebuild a clean copy, prove what survived — and does not manage backups, clean up duplicates, rename files, or add searchable text to scans.</p>
+<ul>
+<li><a href="/articles/backup-pdf-library-offline-windows">Back Up Your PDF Library Offline on Windows</a> — dated offline generations with a per-file hash manifest; what makes a repair reversible when bytes are genuinely gone.</li>
+<li><a href="/articles/merge-and-split-pdf-files-offline-windows">Merge and Split PDF Files Offline on Windows</a> — when a structural rebuild cannot save the whole file, salvaging readable pages into a new document is page surgery with its own ledger.</li>
+<li><a href="/articles/make-scanned-documents-searchable-offline-windows">Make Scanned Documents Searchable Offline on Windows</a> — a repaired scan still has no text layer until OCR runs; recovery restores structure, not searchable words.</li>
+</ul>
+<h2 id="faq">FAQ: repairing corrupt PDFs offline</h2>
+<h3>Can I repair a corrupt PDF offline on Windows without uploading it?</h3><p>Yes. Diagnose with qpdf --check, rebuild a clean copy with qpdf (or Ghostscript's pdfwrite device), then verify the output on your PC. Both tools run locally with no sign-in or upload. Work on a copy, hash the original with Get-FileHash before and after, and send nothing to a website that promises to “fix” the file.</p>
+<h3>What do qpdf --check exit codes tell me?</h3><p>qpdf documents four exit codes: 0 means no errors or warnings were found (syntactic correctness), 1 is not used, 2 means errors were found and the file was not processed, and 3 means warnings were found without errors. A file with no errors may still have errors in stream data content or constructs that do not conform to the PDF specification, so --check is a first signal, not a certificate of content.</p>
+<h3>Why should I avoid --replace-input and --ignore-xref-streams when repairing?</h3><p>--replace-input overwrites the input file: qpdf saves a .~qpdf-orig backup only when warnings occur and leaves the input untouched only on errors, so it is no substitute for your own copy. --ignore-xref-streams makes qpdf skip cross-reference streams and fall back to embedded tables or recovery; qpdf calls it almost never desirable, useful mainly when testing hybrid files. Both are documented for narrow cases, not routine repair.</p>
+<h3>Can Ghostscript repair a damaged PDF that qpdf refuses to open?</h3><p>Sometimes. If a mainstream reader can still render the pages, Ghostscript's pdfwrite device can rebuild a fresh PDF from them: gs -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -o repaired-gs.pdf original.pdf. It re-encodes the document, so search, images, bookmarks and annotations must be checked in the output. qpdf's heuristic cross-reference reconstruction is usually the first attempt; if qpdf exits 2 and no reader can open the pages, neither tool can invent missing page data.</p>
+<h3>Is a repaired PDF safe to use as my only copy?</h3><p>No. A repaired file is a derived reconstruction, not the original bytes: recovery relies on heuristics that qpdf warns do not work on all files, and a passing --check does not guarantee clean stream content. Keep the damaged original untouched as the copy of record, keep a dated offline backup generation, and treat the rebuilt file as the working copy you verify page by page.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://qpdf.readthedocs.io/en/stable/" target="_blank" rel="noopener">qpdf documentation — Running qpdf</a>: --check (structure, encryption, linearization, stream encoding; exit 0 = syntactic correctness; clean --check may still have stream content errors); exit statuses 0/2/3, --warning-exit-0 and --no-warn; --suppress-recovery and its heuristic cross-reference reconstruction; --ignore-xref-streams (“almost never desirable”); --linearize; --replace-input and the .~qpdf-orig side file; --decrypt with --password — the primary route this guide uses.</li>
+<li><a href="https://ghostscript.readthedocs.io/en/latest/" target="_blank" rel="noopener">Ghostscript documentation — Using Ghostscript</a>: -dSAFER, -dBATCH, -dNOPAUSE, -sDEVICE=pdfwrite, -o, -sPDFPassword, and -dPDFNOCIDFALLBACK combined with -dPDFSTOPONERROR for strict missing-font handling — the second local route and its documented switches.</li>
+<li><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000277.shtml" target="_blank" rel="noopener">Library of Congress — PDF, Version 1.7 (ISO 32000-1:2008)</a>: the %PDF-1.7 header, trailer/footer Root pointing to the Catalog, incremental updates appended to the end, linearized files putting the Catalog up front, and the text, images, graphics, annotations, metadata, hypertext links and bookmarks a PDF can carry — the features a rebuilt output must be checked for.</li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash" target="_blank" rel="noopener">Microsoft Learn — Get-FileHash</a>: SHA-256 by default; identical hash values mean identical file contents and changing even one character changes the hash — the proof that repair left the originals untouched.</li>
+</ul>
+<h2 id="methodology">Methodology</h2>
+<p>This guide follows a researcher → writer → optimizer pass: take one researched keyword ("repair corrupt pdf files offline"), check what already ranks around offline PDF repair, cover that workflow, then add the exit-code interpretation, heuristic-recovery, warning-suppression and feature-verification gaps generic results miss. No search-volume or difficulty figures are claimed. External claims cite primary sources only — the qpdf and Ghostscript documentation, the Library of Congress PDF format description, and Microsoft's Get-FileHash documentation — each opened and verified for this guide before publication. The benchmark protocol above is a reproducible reader test (mid-range Windows 11 laptop, 16&nbsp;GB RAM, airplane mode), not a measured result for any specific machine. VisiDocsverse discloses that it is the maker of the product discussed; VisiDocsverse does not repair PDFs — where it fits is importing a verified working copy to read and search its pages, and where a reference manager's bibliography is the right tool — Zotero alongside, for example — keep it for citations. Internal links point only to existing pages; conversion links point only to the public trial page and checkout. Corrections go through the <a href="/#contact">contact section</a>; verified fixes update the revision date.</p>
+<div class="ctabox"><div class="eyebrow">Recovered pages. Calm orbits.</div><h2>Your PDFs, repaired and orbiting.</h2><p class="sub" style="margin:0 auto 22px;text-align:center">$4/month, billed twice a year · Offline-first · Cancel anytime</p><a class="btn btn-gold" href="https://dodo.pe/visidocsverse" target="_blank" rel="noopener">Get VisiDocsverse</a></div>
+<p class="backlink"><a href="/articles">Back to all articles</a></p>
+<p class="backlink"><a href="/">Back to the homepage</a></p>
+</main>
+<footer><div class="wrap">
+  <span><img class="fmark" src="https://user.uploads.dev/file/d3fafab83015367c8e11dd9ec7d31a41.png" alt="" width="22" height="22"> VISIDOCSVERSE — a living 3D document universe.</span>
+  <span class="fl"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/articles">Articles</a><a href="/editorial">Editorial policy</a><a href="/about">About</a><a href="/affiliates">Affiliates</a></span>
+  <span>Checkout & licensing by Dodo Payments · Your files never leave your PC.</span>
+</div></footer>
+
+<script>
+(function(){
+  try{var __rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');__rv.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){__rv.observe(el);});}
+  catch(__e){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});}
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var id=a.getAttribute('href');
+    if(!id||id.length<2)return;
+    var t=document.getElementById(id.slice(1));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+  (function(){
+    if(String(window.location.href).indexOf('about:srcdoc')!==0)return;
+    var pendingHash='';
+    window.addEventListener('message',function(e){
+      var d=e&&e.data;
+      if(!d||typeof d!=='object'||!d.webSandboxPage)return;
+      if(d.error||typeof d.html!=='string'){
+        document.open();
+        document.write('<body style="margin:0;background:#0d1117;color:#dbe4f5;font:14px/1.6 system-ui,sans-serif;padding:40px"><h2 style="color:#ffce6b">Page not reachable yet</h2><p>Reload the preview page once, then reopen the sandbox.</p></body>');
+        document.close();
+        return;
+      }
+      var html=d.html;
+      document.open();document.write(html);document.close();
+      var hid=pendingHash;pendingHash='';
+      if(hid)setTimeout(function(){var t=document.getElementById(hid);if(t)t.scrollIntoView();},60);
+    });
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+      if(!a||a.target==='_blank')return;
+      var raw=a.getAttribute('href')||'';
+      if(/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw))return;
+      var hash='',pathOnly=raw,hi=raw.indexOf('#');
+      if(hi>=0){hash=raw.slice(hi+1);pathOnly=raw.slice(0,hi);}
+      pathOnly=pathOnly.split('?')[0].replace(/^\s+|\s+$/g,'');
+      if(!pathOnly)return;
+      var p=pathOnly.replace(/^\.\//,'').replace(/^\//,'').replace(/\/$/,'').replace(/\.html$/,'').replace(/^(?:\.\.\/)+/,'');
+      var file='';
+      if(p===''||p==='index'){file='index.html';}
+      else if(/^(privacy|terms|tutorials|download|about|articles|editorial|affiliates)$/.test(p)){file=p+'.html';}
+      else if(/^moment-[a-z]+$/.test(p)){file=p+'.html';}
+      else if(/^articles\/[a-z0-9-]+$/.test(p)){file=p+'.html';}
+      else if(/^affiliates-kit\/.+$/.test(p)||/^download\/file$/.test(p)){e.preventDefault();return;}
+      else return;
+      e.preventDefault();
+      pendingHash=hash||'';
+      try{parent.postMessage({webSandboxLoad:file},'*');}catch(err){}
+    });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -60,6 +60,7 @@ const CLUSTERS = {
   'merge-and-split-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF merging &amp; splitting'],
   'compress-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF compression'],
   'password-protect-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF password protection'],
+  'repair-corrupt-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF repair &amp; recovery'],
 };
 const hubPath = path.join(ROOT, 'articles.html');
 const hub = fs.readFileSync(hubPath, 'utf8');
