@@ -192,6 +192,605 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:12px 0 12px;letter-s
 .faq details{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px}
 .faq summary{cursor:pointer;font-weight:700}
 .faq p{color:var(--mut);line-height:1.65;margin:10px 0 0;font-size:14.5px}
+/* FAQ: Dodo customer portal walkthrough (illustrated, not the live portal) */
+#faq .dodo-disclosure{padding:12px 15px;border:1px solid rgba(255,206,107,.34);border-left:3px solid var(--gold);border-radius:10px;background:rgba(255,206,107,.07);color:var(--mut);font-size:.95rem}
+#faq .dodo-disclosure strong{color:var(--gold)}
+#faq .dodo-lead{color:var(--ink);font-weight:600}
+
+#dodo-flow *, #dodo-flow *::before, #dodo-flow *::after{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+#dodo-flow p{font:inherit;color:inherit;margin:0}
+
+#dodo-flow{
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  line-height: 1.5;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 14px;
+  position: relative;
+}
+
+/* Slim Top Progress Bar */
+#dodo-flow .progress-track{
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: #e2e8f0;
+  z-index: 100;
+}
+#dodo-flow .progress-fill{
+  height: 100%;
+  width: 20%;
+  background-color: #a3e635;
+  transition: width 0.3s ease;
+}
+
+/* Top App Header */
+#dodo-flow .app-header{
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 14px 20px;
+}
+#dodo-flow .app-header-inner{
+  max-width: 1024px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#dodo-flow .brand-title{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+#dodo-flow .step-badge{
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  background-color: #f1f5f9;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Step Pills Navigation */
+#dodo-flow .step-pills-wrap{
+  max-width: 1024px;
+  margin: 18px auto 0;
+  padding: 0 16px;
+  width: 100%;
+}
+#dodo-flow .step-pills{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+#dodo-flow .step-pill{
+  appearance: none;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+#dodo-flow .step-pill:hover{
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+#dodo-flow .step-pill.is-active{
+  background-color: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+/* Main Carousel Container */
+#dodo-flow .carousel-main{
+  flex: 1;
+  width: 100%;
+  max-width: 1024px;
+  margin: 20px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#dodo-flow .carousel-slide{
+  display: none;
+  width: 100%;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 8px 0 24px;
+}
+#dodo-flow .carousel-slide.is-active{
+  display: flex;
+  animation: fadeSlideIn 0.25s ease-out;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dodo Logo Component */
+#dodo-flow .dodo-logo{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+#dodo-flow .dodo-logo-circle{
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #bef264;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#dodo-flow .dodo-logo-circle.sm{width: 28px; height: 28px;}
+#dodo-flow .dodo-logo-text{
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #09090b;
+}
+
+/* Generic Card Surface */
+#dodo-flow .card{
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  width: 100%;
+}
+
+/* --- SLIDE 1: Sign In --- */
+#dodo-flow .slide-1-wrap{
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+#dodo-flow .slide-1-card{padding: 32px 28px;}
+#dodo-flow .slide-heading{
+  font-size: 22px;
+  font-weight: 700;
+  color: #09090b;
+  text-align: center;
+  margin-bottom: 6px;
+}
+#dodo-flow .slide-subheading{
+  font-size: 14px;
+  color: #52525b;
+  text-align: center;
+  margin-bottom: 22px;
+}
+#dodo-flow .actions-list{
+  background-color: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+#dodo-flow .action-item{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #18181b;
+}
+#dodo-flow .action-icon-box{
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #52525b;
+  flex-shrink: 0;
+}
+#dodo-flow .field-label{
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18181b;
+  margin-bottom: 6px;
+}
+#dodo-flow .text-input{
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 14px;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  outline: none;
+  margin-bottom: 14px;
+  color: #09090b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#dodo-flow .text-input:focus{
+  border-color: #09090b;
+  box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.08);
+}
+#dodo-flow .btn-primary{
+  width: 100%;
+  background-color: #111111;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+#dodo-flow .btn-primary:hover{background-color: #27272a;}
+#dodo-flow .btn-primary:active{transform: scale(0.99);}
+#dodo-flow .btn-outline{
+  width: 100%;
+  background-color: #ffffff;
+  color: #18181b;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+#dodo-flow .btn-outline:hover{background-color: #f4f4f5;}
+
+/* --- SLIDE 2: Email Sent --- */
+#dodo-flow .slide-2-card{padding: 36px 28px; text-align: center;}
+#dodo-flow .mail-hero-icon{
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  color: #18181b;
+}
+#dodo-flow .email-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #18181b;
+  margin: 18px 0 22px;
+}
+#dodo-flow .resend-footer{margin-top: 18px; font-size: 13px; color: #52525b;}
+#dodo-flow .resend-link{
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+#dodo-flow .resend-link:hover{color: #1d4ed8;}
+
+/* --- SLIDE 3: Inbox Notification --- */
+#dodo-flow .slide-3-card{max-width: 780px; overflow: hidden;}
+#dodo-flow .inbox-header{
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+#dodo-flow .inbox-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background-color: #eff6ff;
+  border-left: 4px solid #2563eb;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+#dodo-flow .inbox-row:hover{background-color: #dbeafe;}
+#dodo-flow .inbox-from-group{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+}
+#dodo-flow .inbox-checkbox{width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer;}
+#dodo-flow .inbox-sender{font-size: 14px; font-weight: 700; color: #1d4ed8;}
+#dodo-flow .inbox-actions{display: inline-flex; align-items: center; gap: 10px; color: #64748b;}
+#dodo-flow .inbox-subject-group{flex: 1; min-width: 240px; font-size: 14px; line-height: 1.4;}
+#dodo-flow .inbox-subject{font-weight: 700; color: #1d4ed8; margin-right: 6px;}
+#dodo-flow .inbox-preview{color: #475569;}
+#dodo-flow .inbox-hint{
+  padding: 12px 18px;
+  font-size: 12px;
+  color: #64748b;
+  background-color: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  text-align: center;
+}
+
+/* --- SLIDE 4: Login Email Content --- */
+#dodo-flow .slide-4-card{max-width: 680px; border-top: 5px solid #a3e635; padding: 32px 28px;}
+#dodo-flow .email-heading{font-size: 24px; font-weight: 700; color: #09090b; margin: 22px 0 12px; line-height: 1.25;}
+#dodo-flow .email-body{font-size: 15px; color: #3f3f46; margin-bottom: 22px;}
+#dodo-flow .email-note{font-size: 13px; color: #52525b; margin-top: 18px; line-height: 1.55;}
+#dodo-flow .fallback-label{font-size: 13px; color: #52525b; margin-top: 18px; margin-bottom: 8px;}
+#dodo-flow .fallback-box{
+  background-color: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  color: #18181b;
+  word-break: break-all;
+  user-select: all;
+}
+
+/* --- SLIDE 5: Customer Portal Dashboard --- */
+#dodo-flow .slide-5-card{max-width: 920px; padding: 24px;}
+#dodo-flow .portal-header{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+#dodo-flow .portal-user{display: flex; align-items: center; gap: 12px;}
+#dodo-flow .avatar-js{
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #e4e4e7;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#dodo-flow .portal-name{font-size: 18px; font-weight: 700; color: #09090b;}
+#dodo-flow .btn-restart{
+  background-color: #f4f4f5;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+#dodo-flow .btn-restart:hover{background-color: #e4e4e7;}
+#dodo-flow .section-title{font-size: 15px; font-weight: 700; color: #09090b; margin-bottom: 12px;}
+#dodo-flow .portal-section{margin-bottom: 26px;}
+#dodo-flow .sub-card{
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  background-color: #ffffff;
+  position: relative;
+}
+#dodo-flow .sub-card-top{display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;}
+#dodo-flow .sub-card-title{font-size: 15px; font-weight: 600; color: #09090b;}
+#dodo-flow .sub-card-subtitle{font-size: 13px; color: #71717a;}
+#dodo-flow .sub-card-bottom{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+#dodo-flow .price-amount{font-size: 26px; font-weight: 700; color: #09090b; letter-spacing: -0.02em;}
+#dodo-flow .date-badge{
+  font-size: 12px;
+  font-weight: 500;
+  color: #52525b;
+  background-color: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+#dodo-flow .license-card{
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#dodo-flow .license-actions{display: flex; align-items: center; gap: 10px;}
+#dodo-flow .badge-green{
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+#dodo-flow .btn-view{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #ffffff;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #18181b;
+  cursor: pointer;
+}
+#dodo-flow .btn-view:hover{background-color: #f4f4f5;}
+#dodo-flow .table-scroll{width: 100%; overflow-x: auto; border: 1px solid #e5e7eb; border-radius: 12px;}
+#dodo-flow .billing-table{width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; font-size: 13px;}
+#dodo-flow .billing-table th{
+  background-color: #f9fafb;
+  color: #52525b;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+#dodo-flow .billing-table td{padding: 14px 16px; color: #18181b; vertical-align: middle; white-space: nowrap;}
+#dodo-flow .mono-id{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: #18181b;}
+#dodo-flow .icon-btn{
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #52525b;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+#dodo-flow .icon-btn:hover{background-color: #f4f4f5; color: #09090b;}
+#dodo-flow .icon-btn.no-ml{margin-left: 0;}
+#dodo-flow .pagination-bar{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #52525b;
+}
+#dodo-flow .rows-select-wrap{display: flex; align-items: center; gap: 8px;}
+#dodo-flow .rows-select{border: 1px solid #d4d4d8; border-radius: 8px; padding: 5px 10px; font-size: 13px; background-color: #ffffff; color: #18181b;}
+#dodo-flow .page-controls{display: flex; align-items: center; gap: 8px;}
+#dodo-flow .page-btn{
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e4e4e7;
+  background-color: #ffffff;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #71717a;
+  font-size: 14px;
+  cursor: not-allowed;
+}
+
+/* Bottom Carousel Navigation */
+#dodo-flow .bottom-nav{background-color: #ffffff; border-top: 1px solid #e2e8f0; padding: 14px 20px; margin-top: auto;}
+#dodo-flow .bottom-nav-inner{max-width: 1024px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;}
+#dodo-flow .nav-btn{
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+#dodo-flow .nav-btn:hover:not(:disabled){background-color: #f1f5f9;}
+#dodo-flow .nav-btn:disabled{opacity: 0.4; cursor: not-allowed;}
+#dodo-flow .nav-btn.primary{background-color: #0f172a; border-color: #0f172a; color: #ffffff;}
+#dodo-flow .nav-btn.primary:hover:not(:disabled){background-color: #1e293b;}
+#dodo-flow .dots{display: flex; align-items: center; gap: 8px;}
+#dodo-flow .dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background-color: #cbd5e1;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s, background-color 0.2s;
+}
+#dodo-flow .dot.is-active{background-color: #0f172a; transform: scale(1.2);}
+
+/* Toast Notification */
+#dodo-flow .toast{
+  position: absolute;
+  bottom: 76px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 200;
+}
+#dodo-flow .toast.show{opacity: 1; transform: translateX(-50%) translateY(0);}
+@media (max-width: 600px) {
+  #dodo-flow .slide-1-card, #dodo-flow .slide-2-card, #dodo-flow .slide-4-card, #dodo-flow .slide-5-card{padding: 20px 16px;}
+  #dodo-flow .inbox-header{display: none;}
+  #dodo-flow .step-pill{font-size: 12px; padding: 6px 10px;}
+}
+#dodo-flow .df-note{font-size:12px;color:#64748b;text-align:center;padding:10px 16px;background:#f1f5f9;border-top:1px solid #e2e8f0}
+#dodo-flow:focus{outline:none}
+
 /* FAQ update-guide: numbered steps + banner screenshots */
 .faq ol{color:var(--mut);line-height:1.65;margin:10px 0 0;padding-left:22px;font-size:14.5px}
 .faq ol li{margin:6px 0}
@@ -586,6 +1185,448 @@ Most similar in your workspace:
     <details><summary>How do I back up, or move to a new computer?</summary><p>Your whole library lives in portable vault files, so backing up is just copying them somewhere safe — and moving machines means copying them over and activating there. Your license moves with you: your key covers up to two Windows machines at a time — just activate on each with the same key. If both seats are already in use and you move to a new machine, deactivate on one of the old ones first, then activate on the new one. As many moves as life requires.</p></details>
     <details><summary>Is there a free trial?</summary><p>Yes — 21 days, the full app, no card. Download the installer and open it: the trial starts automatically on first launch (it works offline, like everything else). When the 21 days end, the app asks you to subscribe — adding documents, notes and canvases pauses until you do, but your vault stays readable either way: browse, search, read, export and back up anything, any time. Subscribe from the app or right here on this page, paste the emailed key once (check spam/junk if you can't find it — Dodo's mails land there sometimes), and everything carries on where the trial left off.</p></details>
     <details><summary>How do I cancel my subscription?</summary><p>Open the <a href="https://customer.dodopayments.com/" style="color:var(--gold)" target="_blank" rel="noopener">Dodo Payments customer portal</a>, sign in with the email address you bought with, and cancel under Subscriptions — it takes a minute. (The portal link is also in every Dodo Payments receipt email — check spam/junk if you can't find one.) Cancelling stops future renewals; your app keeps working until the end of the period you've paid for. No messages to us needed, no retention maze.</p></details>
+    <details><summary>How do I access/log in to my Dodo customer portal?</summary><p>Open the <a href="https://customer.dodopayments.com/" style="color:var(--gold)" target="_blank" rel="noopener">Dodo Payments customer portal</a> and enter the email address you used at checkout. Dodo sends a one-time login link to that inbox — click it within 24 hours to see your orders, VisiDocsverse license keys, installer downloads and invoices. The link is also in every Dodo receipt email.</p>
+<p class="dodo-disclosure"><strong>Important: the walkthrough below is NOT the Dodo customer portal.</strong> It is only an illustrated, step-by-step walkthrough to help you see the steps/flow of accessing your portal. The screens and buttons inside it are a demonstration — they do not sign you in, send an email, or show your real account. To actually log in, use the real <a href="https://customer.dodopayments.com/" style="color:var(--gold)" target="_blank" rel="noopener">Dodo Payments customer portal</a> link above.</p>
+<p class="dodo-lead">Below is the five-step illustrated walkthrough:</p>
+<div class="dodo-flow" id="dodo-flow" tabindex="0" aria-label="Illustrated walkthrough of the Dodo Payments customer portal login flow for VisiDocsverse (not the live portal)">
+<!-- Slim Top Progress Bar -->
+  <div class="progress-track">
+    <div id="df-progressFill" class="progress-fill"></div>
+  </div>
+
+  <!-- Top Header Chrome -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand-title">
+        <div class="dodo-logo-circle sm" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 7h.01" />
+            <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+            <path d="m20 7 2 .5-2 .5" />
+            <path d="M10 18v3" />
+            <path d="M14 17.75V21" />
+          </svg>
+        </div>
+        <span>Illustrated Walkthrough — Not the Live Portal</span>
+      </div>
+      <div id="df-stepIndicator" class="step-badge">Step 1 of 5</div>
+    </div>
+  </header>
+
+  <!-- Clickable Step Pills -->
+  <nav class="step-pills-wrap" aria-label="Flow Steps">
+    <div class="step-pills" id="df-stepPills">
+      <button type="button" class="step-pill is-active" data-step="0">1. Sign In</button>
+      <button type="button" class="step-pill" data-step="1">2. Email Sent</button>
+      <button type="button" class="step-pill" data-step="2">3. Inbox</button>
+      <button type="button" class="step-pill" data-step="3">4. Login Email</button>
+      <button type="button" class="step-pill" data-step="4">5. Dashboard</button>
+    </div>
+  </nav>
+
+  <!-- Centered Carousel Slides -->
+  <main class="carousel-main">
+
+    <!-- SLIDE 1: Sign in to the customer portal -->
+    <section class="carousel-slide is-active" data-slide="0" aria-label="Step 1: Sign in to the customer portal">
+      <div class="slide-1-wrap">
+        <div class="dodo-logo">
+          <div class="dodo-logo-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 7h.01" />
+              <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+              <path d="m20 7 2 .5-2 .5" />
+            </svg>
+          </div>
+          <span class="dodo-logo-text">Dodo Payments</span>
+        </div>
+
+        <div class="card slide-1-card">
+          <h3 class="slide-heading">Sign in to the customer portal</h3>
+          <p class="slide-subheading">You can do the following actions:</p>
+
+          <div class="actions-list">
+            <div class="action-item">
+              <span class="action-icon-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="5" rx="2" />
+                  <line x1="2" x2="22" y1="10" y2="10" />
+                </svg>
+              </span>
+              <span>Change payment method</span>
+            </div>
+            <div class="action-item">
+              <span class="action-icon-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </span>
+              <span>Cancel subscription</span>
+            </div>
+            <div class="action-item">
+              <span class="action-icon-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+              </span>
+              <span>Download invoices</span>
+            </div>
+            <div class="action-item">
+              <span class="action-icon-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </span>
+              <span>View VisiDocsverse orders processed through Dodo Payments</span>
+            </div>
+            <div class="action-item">
+              <span class="action-icon-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <path d="M12 17h.01" />
+                </svg>
+              </span>
+              <span>Other queries</span>
+            </div>
+          </div>
+
+          <label for="df-emailInput" class="field-label">Email</label>
+          <input type="email" id="df-emailInput" class="text-input" placeholder="Enter your email" value="u••••@••••.com" />
+          <button type="button" id="df-sendEmailBtn" class="btn-primary">Send email</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Confirmation — Email Sent -->
+    <section class="carousel-slide" data-slide="1" aria-label="Step 2: Email Sent Confirmation">
+      <div class="slide-1-wrap">
+        <div class="dodo-logo">
+          <div class="dodo-logo-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 7h.01" />
+              <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+              <path d="m20 7 2 .5-2 .5" />
+            </svg>
+          </div>
+          <span class="dodo-logo-text">Dodo Payments</span>
+        </div>
+
+        <div class="card slide-2-card">
+          <div class="mail-hero-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </div>
+
+          <h3 class="slide-heading">We've sent you an email!</h3>
+          <p class="slide-subheading" style="margin-bottom: 0;">Use the link in the email to log in to the Dodo Payments self-serve portal.</p>
+
+          <div class="email-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>u••••@••••.com</span>
+          </div>
+
+          <button type="button" id="df-diffEmailBtn" class="btn-outline">← Use a different email</button>
+
+          <div class="resend-footer">
+            Didn't get it?
+            <button type="button" id="df-resendEmailBtn" class="resend-link">Resend email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Inbox Notification -->
+    <section class="carousel-slide" data-slide="2" aria-label="Step 3: Inbox Notification">
+      <div class="card slide-3-card">
+        <div class="inbox-header">
+          <span>From</span>
+          <span>Subject</span>
+        </div>
+        <div class="inbox-row" id="df-inboxRow" role="button" tabindex="0" aria-label="Open login email from Dodo Payments">
+          <div class="inbox-from-group">
+            <input type="checkbox" class="inbox-checkbox" aria-label="Select email" />
+            <span class="inbox-sender">Dodo Payments</span>
+            <span class="inbox-actions" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                <line x1="4" x2="4" y1="22" y2="15" />
+              </svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" x2="12" y1="17" y2="22" />
+                <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z" />
+              </svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18" />
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+              </svg>
+            </span>
+          </div>
+          <div class="inbox-subject-group">
+            <span class="inbox-subject">Log in to your Dodo Payments customer portal</span>
+            <span class="inbox-preview">Your login link works for 24 hours. Don't share it.</span>
+          </div>
+        </div>
+        <div class="inbox-hint">Click anywhere on the highlighted email row to open the login message.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Login Email Content -->
+    <section class="carousel-slide" data-slide="3" aria-label="Step 4: Login Email Content">
+      <div class="card slide-4-card">
+        <div class="dodo-logo">
+          <div class="dodo-logo-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 7h.01" />
+              <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+              <path d="m20 7 2 .5-2 .5" />
+            </svg>
+          </div>
+          <span class="dodo-logo-text">Dodo Payments</span>
+        </div>
+
+        <h3 class="email-heading">Log in to your Dodo Payments customer portal</h3>
+        <p class="email-body">See your payments, subscriptions and invoices with every business that sells to you through Dodo Payments — including your VisiDocsverse license key and installer.</p>
+
+        <button type="button" id="df-loginPortalBtn" class="btn-primary">Log in to customer portal</button>
+
+        <p class="email-note">This link works for 24 hours. Don't share it, because anyone who has it can open your portal.</p>
+        <p class="email-note" style="margin-top: 10px;">If you didn't expect this email, you can ignore it.</p>
+
+        <p class="fallback-label">If the button above doesn't work, copy and paste this link into your browser:</p>
+        <div class="fallback-box">customer-portal / unified-session / [masked-session-token]</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Customer Portal Dashboard (VisiDocsverse) -->
+    <section class="carousel-slide" data-slide="4" aria-label="Step 5: VisiDocsverse in the Customer Portal Dashboard">
+      <div class="card slide-5-card">
+        <!-- Header Bar -->
+        <div class="portal-header">
+          <div class="portal-user">
+            <div class="avatar-js" aria-hidden="true">JS</div>
+            <span class="portal-name">John Smith</span>
+          </div>
+          <button type="button" id="df-restartFlowBtn" class="btn-restart">Restart Flow</button>
+        </div>
+
+        <!-- Subscriptions & Purchases -->
+        <div class="portal-section">
+          <h4 class="section-title">Subscriptions &amp; Purchases</h4>
+          <div class="sub-card">
+            <div class="sub-card-top">
+              <div class="sub-card-title">VisiDocsverse • Subscription</div>
+              <div class="sub-card-subtitle">John Smith</div>
+            </div>
+            <div class="sub-card-bottom">
+              <div class="price-amount">$24.00</div>
+              <span class="date-badge">$4/month · billed twice a year</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- License Keys & Downloads -->
+        <div class="portal-section">
+          <h4 class="section-title">License Keys &amp; Downloads</h4>
+          <div class="license-card">
+            <div>
+              <div class="sub-card-title">VisiDocsVerse-Setup.exe (Windows)</div>
+              <div class="sub-card-subtitle">Digital Product Delivery • your purchase date</div>
+            </div>
+            <div class="license-actions">
+              <span class="badge-green">Delivered</span>
+              <button type="button" class="btn-view" id="df-viewLicenseBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>View</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Billing History -->
+        <div class="portal-section" style="margin-bottom: 0;">
+          <h4 class="section-title">Billing History</h4>
+          <div class="table-scroll">
+            <table class="billing-table">
+              <thead>
+                <tr>
+                  <th>Payment ID</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Payment Method</th>
+                  <th>Invoice</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="mono-id">pay_••••••••••••••••</span>
+                    <button type="button" class="icon-btn" id="df-copyIdBtn" title="Copy Payment ID" aria-label="Copy Payment ID">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                      </svg>
+                    </button>
+                  </td>
+                  <td style="text-decoration: underline dotted; text-underline-offset: 3px;">Your purchase date</td>
+                  <td><strong>$24.00</strong></td>
+                  <td><span class="badge-green">Successful</span></td>
+                  <td>-</td>
+                  <td>
+                    <button type="button" class="icon-btn no-ml" id="df-downloadInvoiceBtn" title="Download Invoice" aria-label="Download Invoice">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" x2="12" y1="15" y2="3" />
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="pagination-bar">
+            <div class="rows-select-wrap">
+              <span>Rows per page</span>
+              <select class="rows-select" aria-label="Rows per page">
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+            <div class="page-controls">
+              <span style="margin-right: 6px; font-weight: 500; color: #18181b;">1 - 1</span>
+              <button type="button" class="page-btn" disabled aria-label="First page">&laquo;</button>
+              <button type="button" class="page-btn" disabled aria-label="Previous page">&lsaquo;</button>
+              <button type="button" class="page-btn" disabled aria-label="Next page">&rsaquo;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Carousel Navigation -->
+  <footer class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button type="button" id="df-prevBtn" class="nav-btn" disabled>&larr; Previous</button>
+      <div class="dots" id="df-navDots" aria-label="Slide indicators">
+        <button type="button" class="dot is-active" data-step="0" aria-label="Go to step 1"></button>
+        <button type="button" class="dot" data-step="1" aria-label="Go to step 2"></button>
+        <button type="button" class="dot" data-step="2" aria-label="Go to step 3"></button>
+        <button type="button" class="dot" data-step="3" aria-label="Go to step 4"></button>
+        <button type="button" class="dot" data-step="4" aria-label="Go to step 5"></button>
+      </div>
+      <button type="button" id="df-nextBtn" class="nav-btn primary">Next &rarr;</button>
+    </div>
+  </footer>
+  <p class="df-note">Illustrated walkthrough only — this is not the live Dodo portal. The buttons simulate the steps; no email is sent from this page.</p>
+
+  <!-- Toast Feedback -->
+  <div id="df-toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+(function () {
+  var flow = document.getElementById('dodo-flow');
+  if (!flow) return;
+  var totalSteps = 5;
+  var currentStep = 0;
+
+  var slides = flow.querySelectorAll('.carousel-slide');
+  var pills = flow.querySelectorAll('.step-pill');
+  var dots = flow.querySelectorAll('.dot');
+  var progressFill = flow.querySelector('#df-progressFill');
+  var stepIndicator = flow.querySelector('#df-stepIndicator');
+  var prevBtn = flow.querySelector('#df-prevBtn');
+  var nextBtn = flow.querySelector('#df-nextBtn');
+  var toastEl = flow.querySelector('#df-toast');
+  var toastTimer = null;
+
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  function goToStep(index) {
+    if (index < 0 || index >= totalSteps) return;
+    currentStep = index;
+    slides.forEach(function (slide, i) { slide.classList.toggle('is-active', i === currentStep); });
+    pills.forEach(function (pill, i) { pill.classList.toggle('is-active', i === currentStep); });
+    dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === currentStep); });
+    progressFill.style.width = ((currentStep + 1) / totalSteps) * 100 + '%';
+    stepIndicator.textContent = 'Step ' + (currentStep + 1) + ' of ' + totalSteps;
+    prevBtn.disabled = currentStep === 0;
+    nextBtn.disabled = currentStep === totalSteps - 1;
+  }
+
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () { goToStep(Number(pill.getAttribute('data-step'))); });
+  });
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () { goToStep(Number(dot.getAttribute('data-step'))); });
+  });
+  prevBtn.addEventListener('click', function () { goToStep(currentStep - 1); });
+  nextBtn.addEventListener('click', function () { goToStep(currentStep + 1); });
+
+  flow.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (e.key === 'ArrowRight') goToStep(currentStep + 1);
+    else if (e.key === 'ArrowLeft') goToStep(currentStep - 1);
+  });
+
+  flow.querySelector('#df-sendEmailBtn').addEventListener('click', function () { goToStep(1); });
+  flow.querySelector('#df-diffEmailBtn').addEventListener('click', function () { goToStep(0); });
+  flow.querySelector('#df-resendEmailBtn').addEventListener('click', function () { showToast('Email resent!'); });
+  var inboxRow = flow.querySelector('#df-inboxRow');
+  inboxRow.addEventListener('click', function (e) {
+    if (e.target.classList.contains('inbox-checkbox')) return;
+    goToStep(3);
+  });
+  inboxRow.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goToStep(3); }
+  });
+  flow.querySelector('#df-loginPortalBtn').addEventListener('click', function () { goToStep(4); });
+  flow.querySelector('#df-restartFlowBtn').addEventListener('click', function () { goToStep(0); });
+  flow.querySelector('#df-copyIdBtn').addEventListener('click', function () {
+    var temp = document.createElement('textarea');
+    temp.value = 'pay_0NsM••••••••Timun';
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    showToast('Masked Payment ID copied!');
+  });
+  flow.querySelector('#df-viewLicenseBtn').addEventListener('click', function () { showToast('License key preview opened.'); });
+  flow.querySelector('#df-downloadInvoiceBtn').addEventListener('click', function () { showToast('Invoice PDF downloaded.'); });
+
+  goToStep(0);
+})();
+</script></details>
+    <details><summary>I lost my license key or installer. Help?</summary><p>Log in to your <a href="https://customer.dodopayments.com/" style="color:var(--gold)" target="_blank" rel="noopener">Dodo Payments customer portal</a> at any time — your VisiDocsverse license key and the <b>VisiDocsVerse-Setup.exe</b> installer download are kept there for you. Every Dodo receipt email carries your key and a portal link too (check spam/junk if you can't find one), and the same key activates up to two Windows machines. Dodo Payments handles purchase support, payment questions and key re-issue; for anything else, send us a message in the contact form below.</p></details>
   </div>
 </div></section>
 
