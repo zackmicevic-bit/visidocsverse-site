@@ -61,6 +61,7 @@ const CLUSTERS = {
   'compress-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF compression'],
   'password-protect-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF password protection'],
   'repair-corrupt-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF repair &amp; recovery'],
+  'redact-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF redaction &amp; sanitization'],
 };
 const hubPath = path.join(ROOT, 'articles.html');
 const hub = fs.readFileSync(hubPath, 'utf8');

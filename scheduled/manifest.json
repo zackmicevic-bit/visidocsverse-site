@@ -263,6 +263,18 @@
       "meta": "Repair corrupt PDF files offline on Windows: diagnose structure errors, rebuild a clean copy with qpdf or Ghostscript, and verify pages. Free trial.",
       "published": true,
       "publishedDate": "2026-12-28"
+    },
+    {
+      "date": "2026-12-29",
+      "slug": "redact-pdf-files-offline-windows",
+      "file": "scheduled/2026-12-29-redact-pdf-files-offline-windows.html",
+      "title": "Redact PDF Files Offline on Windows",
+      "keyword": "redact pdf files offline",
+      "minutes": 8,
+      "blurb": "A black box is a drawing, not a redaction. Apply real redactions offline, scrub the hidden data, and prove the secret is gone before you share.",
+      "meta": "Redact PDF files offline on Windows: permanently remove text, images and metadata from a working copy, then verify the output. Free trial.",
+      "published": true,
+      "publishedDate": "2026-12-29"
     }
   ]
 }
