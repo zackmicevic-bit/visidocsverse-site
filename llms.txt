@@ -43,6 +43,8 @@
 
 ### Offline & Security Workflows
 
+- Extract Tables from PDF Files Offline on Windows :: https://visidocsverse.com/articles/extract-tables-from-pdf-files-offline-windows :: Extract tables from PDF files offline on Windows: detect ruled and borderless grids, export verified CSVs, and keep originals untouched. Free trial.
+
 - Redact PDF Files Offline on Windows :: https://visidocsverse.com/articles/redact-pdf-files-offline-windows :: Redact PDF files offline on Windows: permanently remove text, images and metadata from a working copy, then verify the output. Free trial.
 
 - Repair Corrupt PDF Files Offline on Windows :: https://visidocsverse.com/articles/repair-corrupt-pdf-files-offline-windows :: Repair corrupt PDF files offline on Windows: diagnose structure errors, rebuild a clean copy with qpdf or Ghostscript, and verify pages. Free trial.

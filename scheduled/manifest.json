@@ -275,6 +275,18 @@
       "meta": "Redact PDF files offline on Windows: permanently remove text, images and metadata from a working copy, then verify the output. Free trial.",
       "published": true,
       "publishedDate": "2026-12-29"
+    },
+    {
+      "date": "2026-12-30",
+      "slug": "extract-tables-from-pdf-files-offline-windows",
+      "file": "scheduled/2026-12-30-extract-tables-from-pdf-files-offline-windows.html",
+      "title": "Extract Tables from PDF Files Offline on Windows",
+      "keyword": "extract tables from pdf files offline",
+      "minutes": 9,
+      "blurb": "PDF tables are drawn text and lines, not embedded spreadsheets. Detect the grid offline, export a CSV, and prove every row and column against the page.",
+      "meta": "Extract tables from PDF files offline on Windows: detect ruled and borderless grids, export verified CSVs, and keep originals untouched. Free trial.",
+      "published": true,
+      "publishedDate": "2026-12-30"
     }
   ]
 }
