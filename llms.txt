@@ -43,6 +43,8 @@
 
 ### Offline & Security Workflows
 
+- Add Page Numbers to PDF Files Offline on Windows :: https://visidocsverse.com/articles/add-page-numbers-to-pdf-files-offline-windows :: Add page numbers to PDF files offline on Windows: stamp sequential numbers on a copy, verify every page, and keep the original untouched. Free trial.
+
 - Extract Tables from PDF Files Offline on Windows :: https://visidocsverse.com/articles/extract-tables-from-pdf-files-offline-windows :: Extract tables from PDF files offline on Windows: detect ruled and borderless grids, export verified CSVs, and keep originals untouched. Free trial.
 
 - Redact PDF Files Offline on Windows :: https://visidocsverse.com/articles/redact-pdf-files-offline-windows :: Redact PDF files offline on Windows: permanently remove text, images and metadata from a working copy, then verify the output. Free trial.

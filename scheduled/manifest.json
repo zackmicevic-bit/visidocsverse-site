@@ -287,6 +287,18 @@
       "meta": "Extract tables from PDF files offline on Windows: detect ruled and borderless grids, export verified CSVs, and keep originals untouched. Free trial.",
       "published": true,
       "publishedDate": "2026-12-30"
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "add-page-numbers-to-pdf-files-offline-windows",
+      "file": "scheduled/2026-12-31-add-page-numbers-to-pdf-files-offline-windows.html",
+      "title": "Add Page Numbers to PDF Files Offline on Windows",
+      "keyword": "add page numbers to pdf files offline windows",
+      "minutes": 9,
+      "blurb": "Stamp sequential page labels on a derived copy, then extract every page footer in order to prove the numbering and leave the original byte-for-byte intact.",
+      "meta": "Add page numbers to PDF files offline on Windows: stamp sequential numbers on a copy, verify every page, and keep the original untouched. Free trial.",
+      "published": true,
+      "publishedDate": "2026-12-31"
     }
   ]
 }
