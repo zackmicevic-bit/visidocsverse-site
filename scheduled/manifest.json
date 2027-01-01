@@ -299,6 +299,18 @@
       "meta": "Add page numbers to PDF files offline on Windows: stamp sequential numbers on a copy, verify every page, and keep the original untouched. Free trial.",
       "published": true,
       "publishedDate": "2026-12-31"
+    },
+    {
+      "date": "2027-01-01",
+      "slug": "add-bookmarks-to-pdf-files-offline-windows",
+      "file": "scheduled/2027-01-01-add-bookmarks-to-pdf-files-offline-windows.html",
+      "title": "Add Bookmarks to PDF Files Offline on Windows",
+      "keyword": "add bookmarks to pdf files offline windows",
+      "minutes": 9,
+      "blurb": "Build a nested outline on a derived copy with PyMuPDF set_toc(), then prove every title, level and destination page with get_toc() while the original stays untouched.",
+      "meta": "Add bookmarks to PDF files offline on Windows: build a nested outline on a copy, check every title and page target, keep originals untouched. Free trial.",
+      "published": true,
+      "publishedDate": "2027-01-01"
     }
   ]
 }

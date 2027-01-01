@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Bookmarks to PDF Files Offline on Windows</title>
+<meta name="description" content="Add bookmarks to PDF files offline on Windows: build a nested outline on a copy, check every title and page target, keep originals untouched. Free trial.">
+<link rel="canonical" href="https://visidocsverse.com/articles/add-bookmarks-to-pdf-files-offline-windows">
+<link rel="alternate" hreflang="en" href="https://visidocsverse.com/articles/add-bookmarks-to-pdf-files-offline-windows">
+<link rel="alternate" hreflang="x-default" href="https://visidocsverse.com/articles/add-bookmarks-to-pdf-files-offline-windows">
+<meta property="og:title" content="Add Bookmarks to PDF Files Offline on Windows">
+<meta property="og:url" content="https://visidocsverse.com/articles/add-bookmarks-to-pdf-files-offline-windows">
+<meta property="og:image" content="https://user.uploads.dev/file/1004514d8f2c3f732617b46fa0b06702.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Add bookmarks to PDF files offline on Windows: build a nested outline on a copy, check every title and page target, keep originals untouched. Free trial.">
+<meta property="og:type" content="article">
+<link rel="icon" href="https://user.uploads.dev/file/d3fafab83015367c8e11dd9ec7d31a41.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Add Bookmarks to PDF Files Offline on Windows","description":"Add bookmarks to PDF files offline on Windows: build a nested outline on a copy, check every title and page target, keep originals untouched. Free trial.","mainEntityOfPage":"https://visidocsverse.com/articles/add-bookmarks-to-pdf-files-offline-windows","author":{"@type":"Organization","name":"VisiDocsverse","url":"https://visidocsverse.com/"},"publisher":{"@type":"Organization","name":"VisiDocsverse"},"datePublished":"2027-01-01","dateModified":"2027-01-01","proficiencyLevel":"Beginner","citation":["https://pymupdf.readthedocs.io/en/latest/","https://www.loc.gov/preservation/digital/formats/fdd/fdd000277.shtml","https://qpdf.readthedocs.io/en/stable/","https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash"],"about":"PDF bookmarks & outlines"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I add bookmarks to a PDF without uploading it?","acceptedAnswer":{"@type":"Answer","text":"Yes. PyMuPDF is a local Python library and qpdf is a local command-line tool: install them once, disconnect the network, and run both on your Windows PC. The sample script reads your source, writes a separate bookmarked copy, and checks the saved outline with get_toc(). No file leaves your machine, and the original is never overwritten."}},{"@type":"Question","name":"Will adding bookmarks change the PDF I started from?","acceptedAnswer":{"@type":"Answer","text":"No, if you follow the copy-first rule. Hash the source with Get-FileHash, open it in PyMuPDF, and save the outlined document under a new name with garbage=4, deflate=True. Re-hash the source at the end: identical SHA-256 digests prove the original stayed the copy of record. A bookmarked PDF is a derived navigation copy, not a replacement for the original."}},{"@type":"Question","name":"What happens to the bookmarks already in my PDF?","acceptedAnswer":{"@type":"Answer","text":"Document.set_toc() replaces the entire outline tree: PyMuPDF documents that it first deletes all existing bookmarks and then creates a new tree from the entries you pass. Export the existing outline with get_toc() into a ledger before you run a replacement, merge any entries you want to keep, or use set_toc_item() to change selected entries without rebuilding the whole tree."}},{"@type":"Question","name":"Do bookmarks work on scanned PDFs or rotated pages?","acceptedAnswer":{"@type":"Answer","text":"Yes: bookmarks are outline entries pointing to page numbers, so they work on image-only pages and rotated pages without changing the page pixels. They do not make a scanned document's body searchable — that needs a separate OCR text layer. Because a bookmark destination is a 1-based page number, a rotation or crop box only matters if you also specify an exact destination point and zoom with get_toc(False)."}},{"@type":"Question","name":"How do I know every bookmark points to the right page?","acceptedAnswer":{"@type":"Answer","text":"Compare the saved get_toc() list against a separate bookmark ledger you wrote before running the script: same row count, same order, same level, same title, and the same 1-based target page for every row. Then open the bookmarked PDF in a viewer, click through to the first, a middle and the last destination, run qpdf --check, and re-hash the original. A script that exits without error proves none of those things by itself."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://visidocsverse.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://visidocsverse.com/articles"},{"@type":"ListItem","position":3,"name":"Add Bookmarks to PDF Files Offline on Windows","item":"https://visidocsverse.com/articles/add-bookmarks-to-pdf-files-offline-windows"}]}]}
+</script>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/"><img class="mk" src="https://user.uploads.dev/file/b93761de2d015e095c3c609bbd6d32b6.png" alt="VisiDocsverse logo" width="30" height="30"> VISIDOCSVERSE</a>
+  <div class="nav-links">
+    <a href="/#motion">How it works</a><a href="/#features">Features</a><a href="/#views">Views</a><a href="/#offline">Offline</a><a href="/#pricing">Pricing</a><a href="/#install">How to install</a><a href="/#faq">FAQ</a><a href="/tutorials">Tutorials</a>
+  </div>
+  <div class="nav-cta">
+    <a class="btn btn-ghost btn-sm" href="/#views">See it in action</a>
+    <a class="btn btn-gold btn-sm" href="https://dodo.pe/visidocsverse" target="_blank" rel="noopener">Get VisiDocsverse</a>
+  </div>
+</div></nav>
+
+<main class="doc">
+<div class="eyebrow">Offline &amp; security workflows</div>
+<h1>Add Bookmarks to PDF Files Offline on Windows</h1>
+<p class="date">By the VisiDocsverse team · Published 2027-01-01 · Reviewed under our <a href="/editorial">Editorial Policy</a></p>
+<p>Add bookmarks to PDF files offline on Windows by building a nested outline on a copy with PyMuPDF set_toc(), saving a clean separate file, and proving every title, level and 1-based destination page with get_toc(), qpdf --check and an unchanged source hash while the original stays the copy of record.</p>
+<div class="takeaways"><h2>Key takeaways</h2><ul>
+<li>Work on a <b style="color:var(--ink)">copy</b> and record its SHA-256 hash with Get-FileHash before and after: identical digests prove the original stayed the copy of record.</li>
+<li><b style="color:var(--ink)">Document.set_toc()</b> replaces the entire outline tree from a list of <b style="color:var(--ink)">[level, title, page]</b> rows, where level 1 starts the tree and each next level is at most one deeper than the previous row, and <b style="color:var(--ink)">page</b> is 1-based. Export <b style="color:var(--ink)">get_toc()</b> first if the PDF already has bookmarks.</li>
+<li>Bookmarks are navigation metadata, not printed ink. Adding or replacing an outline does not change page content, so it works on scanned and rotated pages without adding an OCR text layer or shifting visible folios.</li>
+<li>Save to a <b style="color:var(--ink)">new filename</b> with <b style="color:var(--ink)">garbage=4, deflate=True</b> (positive garbage excludes incremental saving), so the original bytes are never rewritten.</li>
+<li>Prove the result by comparing <b style="color:var(--ink)">get_toc()</b> row-by-row against a separate saved bookmark ledger, clicking through rendered destinations, running <b style="color:var(--ink)">qpdf --check</b>, and re-hashing the source.</li>
+</ul></div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul>
+<li><a href="#quick-answer">The quick answer</a></li>
+<li><a href="#why">Why do PDF bookmarks belong on a derived copy?</a></li>
+<li><a href="#scope">What does an offline bookmark workflow cover?</a></li>
+<li><a href="#build">How do you build a bookmark tree with PyMuPDF?</a></li>
+<li><a href="#verify">How do you prove every title, level and destination?</a></li>
+<li><a href="#mistakes">Three bookmarking habits to retire</a></li>
+<li><a href="#benchmarks">Benchmarks: the bookmark ledger</a></li>
+<li><a href="#series">Where this guide fits in the series</a></li>
+<li><a href="#faq">FAQ: adding PDF bookmarks offline</a></li>
+<li><a href="#references">References</a></li>
+<li><a href="#methodology">Methodology</a></li>
+</ul></nav>
+<h2 id="quick-answer">The quick answer</h2>
+<p>Five steps, in order. <b style="color:var(--ink)">Freeze:</b> copy the PDF into a working folder and record its SHA-256 hash with Get-FileHash; if it already has an outline, save <code>doc.get_toc()</code> to a JSON file first. <b style="color:var(--ink)">Write:</b> define one <code>[level, title, page]</code> row per bookmark in a separate ledger file, validating levels and 1-based page targets in range. <b style="color:var(--ink)">Apply:</b> call <code>doc.set_toc(rows)</code> and save to a new filename with <code>garbage=4, deflate=True</code>. <b style="color:var(--ink)">Prove:</b> reopen the output, compare <code>get_toc()</code> against the saved ledger row for row, click through rendered destinations in a viewer, run <code>qpdf --check</code>, and re-hash the original. <b style="color:var(--ink)">File:</b> freeze the checked copy as <code>Author-Year-slug-bookmarked.pdf</code> beside the untouched source. Bookmark last, after page order is final (see <a href="/articles/merge-and-split-pdf-files-offline-windows">Merge and Split PDF Files Offline on Windows</a>), and keep a dated offline generation (see <a href="/articles/backup-pdf-library-offline-windows">Back Up Your PDF Library Offline on Windows</a>) before a bulk pass.</p>
+<h2 id="why">Why do PDF bookmarks belong on a derived copy?</h2>
+<p>The Library of Congress format description for PDF 1.7 (ISO 32000-1:2008) describes PDF as a general, formatted, page-oriented document representation language containing text, images, graphics, annotations, metadata, hypertext links and bookmarks. Bookmarks are part of that structure: an outline tree of titles pointing to destinations in the document. They are not ink drawn on a page, so changing them does not change what any page looks like when printed.</p>
+<p>That separation is useful and dangerous at the same time. It is useful because you can add a clean navigation tree to a report or paper without touching its page content, its font embedding or its scanned images. It is dangerous because an outline write is still a structural modification to the PDF file: saving over your only copy replaces your copy of record, and PyMuPDF's <code>set_toc()</code> deletes existing bookmarks before creating the new tree. A non-incremental save to a new filename with garbage collection leaves the source bytes intact and makes the source hash check meaningful.</p>
+<p>This guide owns one promise: building or replacing a structured bookmark tree on a derived Windows copy of a PDF you are entitled to modify, offline, with a row-by-row proof of titles, levels and destination pages. It does not stamp visible page numbers, add OCR text layers, recombine pages, remove content or manage backup generations.</p>
+<h2 id="scope">What does an offline bookmark workflow cover?</h2>
+<p>Separate three decisions before writing a script:</p>
+<ul>
+<li><b style="color:var(--ink)">Tree shape and titles.</b> A flat list of one-level entries is enough for a short paper; a nested outline (sections at level 1, subsections at level 2) makes a long report navigable. PyMuPDF requires the first row to be level 1 and every following row to be at most one level deeper than the row before it; a jump from level 1 straight to level 3 breaks that rule. Write titles to match the visible headings you want readers to jump to, and keep them in a saved ledger so verification compares against your intent rather than against the script's own echo.</li>
+<li><b style="color:var(--ink)">Destination pages.</b> Each row's page number is 1-based and must be within <code>doc.page_count</code> (use <code>-1</code> only for an entry with no in-document target). A bookmark whose target is off by one page is worse than no bookmark: the viewer opens on the wrong section and the error is invisible in a script's clean exit. When <code>get_toc(simple=False)</code> is used, each row also carries a destination dictionary with the link kind, 0-based target page, destination point and zoom.</li>
+<li><b style="color:var(--ink)">Existing outline and proof.</b> Decide first whether you are replacing the entire outline or editing selected entries. If the PDF has bookmarks you need, export them with <code>get_toc()</code> and merge them into your ledger; for a few targeted edits, PyMuPDF documents <code>set_toc_item()</code> as the lower-cost way to change title, destination or appearance without rebuilding the whole tree. Then check row count, titles, levels, page targets, rendered navigation, structure and source hash.</li>
+</ul>
+<p>Scanned PDFs and rotated pages accept bookmarks just as born-digital PDFs do: destinations are page numbers, not text coordinates. Bookmarks do not make a scanned body searchable, so if you also need to search the body text, see <a href="/articles/make-scanned-documents-searchable-offline-windows">Make Scanned Documents Searchable Offline on Windows</a> and run that step before you freeze the final page count.</p>
+<h2 id="build">How do you build a bookmark tree with PyMuPDF?</h2>
+<p>PyMuPDF is a local Python library from Artifex; qpdf is a local PDF command-line tool. Install both once in a Windows terminal, then disconnect the network — everything below runs on your PC:</p>
+<pre>py -m pip install pymupdf
+winget install qpdf.qpdf</pre>
+<p>Copy the source into a working folder and hash it before you start. If the PDF already has an outline, save it now too:</p>
+<pre>Get-FileHash .source.pdf -Algorithm SHA256
+py -c "import json,pymupdf;d=pymupdf.open(r'.source.pdf');json.dump(d.get_toc(),open(r'.existing-toc.json','w',encoding='utf-8'),indent=2)"</pre>
+<p>Save this as <code>add_bookmarks.py</code>. It validates the level and page rules, writes the bookmark ledger, replaces the outline on the in-memory document, and saves a separate bookmarked copy:</p>
+<pre>import json
+import sys
+import pymupdf
+
+src, out, ledger = sys.argv[1], sys.argv[2], sys.argv[3]
+doc = pymupdf.open(src)
+toc = [
+    [1, "Abstract", 1],
+    [1, "Introduction", 2],
+    [2, "Research question", 2],
+    [2, "Scope", 3],
+    [1, "Methods", 4],
+    [2, "Corpus", 4],
+    [2, "Procedure", 5],
+    [1, "Results", 6],
+    [1, "Discussion", 8],
+    [1, "References", 10],
+]
+prev = 0
+for i, row in enumerate(toc, start=1):
+    lvl, label, page = row[0], row[1], row[2]
+    if lvl &lt; 1 or lvl &gt; prev + 1:
+        raise SystemExit("row %d: bad level %d after %d" % (i, lvl, prev))
+    if not isinstance(label, str) or not label.strip():
+        raise SystemExit("row %d: empty title" % i)
+    if page != -1 and not (1 &lt;= page &lt;= doc.page_count):
+        raise SystemExit("row %d: page %d outside 1..%d" % (i, page, doc.page_count))
+    prev = lvl
+with open(ledger, "w", encoding="utf-8") as f:
+    json.dump(toc, f, indent=2, ensure_ascii=False)
+doc.set_toc(toc)
+doc.save(out, garbage=4, deflate=True)
+print("saved", out, "bookmarks", len(doc.get_toc()), "pages", doc.page_count)
+doc.close()</pre>
+<p>Adjust the rows to your document's real headings and page numbers, then run it on the working copy, never on your only file:</p>
+<pre>py .add_bookmarks.py .source.pdf .source-bookmarked.pdf .ookmarks.json</pre>
+<ul>
+<li><b style="color:var(--ink)">Why write a separate ledger.</b> <code>set_toc()</code> replaces the outline tree, so comparing the output's <code>get_toc()</code> against itself would only prove the writer wrote what it wrote. Saving <code>toc</code> to <code>bookmarks.json</code> gives the verification script an independent record of what you intended before PyMuPDF ever touched the file.</li>
+<li><b style="color:var(--ink)">Why validate levels and pages first.</b> PyMuPDF documents that each item has the form <code>[lvl, title, page[, dest]]</code>, that <code>lvl</code> must be 1 for the first item and at most 1 larger than the previous one, and that the 1-based page must be in valid range if positive. Checking those rules before <code>set_toc()</code> turns a structural mistake into a clear row number instead of a mysterious outline failure.</li>
+<li><b style="color:var(--ink)">Why save with garbage=4, deflate=True.</b> PyMuPDF's <code>Document.save()</code> documentation states that positive <code>garbage</code> values exclude incremental saving (<code>4</code> also checks stream objects for duplication), and <code>deflate</code> compresses uncompressed streams. Saving to a new path with <code>incremental=False</code> (the default) writes a clean standalone copy and leaves <code>source.pdf</code> untouched.</li>
+</ul>
+<p>For large existing outlines where you only need to rename a few entries or retarget a handful of destinations, PyMuPDF offers <code>set_toc_item()</code> to change a single item's title, destination or appearance without deleting and recreating the full tree. Keep that option in mind when the existing outline is valuable; <code>set_toc()</code> is the right tool when you own the full tree.</p>
+<h2 id="verify">How do you prove every title, level and destination?</h2>
+<p>Do not treat "the script printed no error" as proof. Save this as <code>check_bookmarks.py</code> — it reopens both files and compares every saved outline row against the ledger:</p>
+<pre>import json
+import sys
+import pymupdf
+
+src, out, ledger = sys.argv[1], sys.argv[2], sys.argv[3]
+a, b = pymupdf.open(src), pymupdf.open(out)
+assert a.page_count == b.page_count, "page count changed"
+expected = json.load(open(ledger, encoding="utf-8"))
+actual = b.get_toc(simple=True)
+if len(actual) != len(expected):
+    raise SystemExit("row count: expected %d, got %d" % (len(expected), len(actual)))
+for i, (e, g) in enumerate(zip(expected, actual), start=1):
+    if e != g[:3]:
+        raise SystemExit("row %d: expected %r, got %r" % (i, e, g[:3]))
+print("verified", len(actual), "bookmarks against", ledger)
+a.close(); b.close()</pre>
+<pre>py .check_bookmarks.py .source.pdf .source-bookmarked.pdf .ookmarks.json
+qpdf --check .source-bookmarked.pdf
+qpdf --check .source.pdf
+Get-FileHash .source.pdf -Algorithm SHA256</pre>
+<p>Then complete the five checks together:</p>
+<ul>
+<li><b style="color:var(--ink)">Row-by-row equality.</b> <code>check_bookmarks.py</code> compares all three fields of every row — level, title and 1-based page — against the ledger, in order, and confirms the page count did not change. PyMuPDF's <code>get_toc(simple=True)</code> documents the returned <code>[lvl, title, page]</code> format, with <code>-1</code> for a missing or external destination; <code>simple=False</code> adds the destination dictionary.</li>
+<li><b style="color:var(--ink)">Rendered navigation.</b> Open the bookmarked PDF in a viewer, expand a nested branch and click through to the first, a middle and the last destination. This catches what extraction cannot: a title that says "Methods" while the target page actually shows "Results", or a destination that lands above a page's heading.</li>
+<li><b style="color:var(--ink)">Structure.</b> Run <code>qpdf --check</code> on the bookmarked copy (and the source). qpdf documents that exit 0 indicates syntactic correctness, while a file with no reported errors may still have errors in stream data content or non-conforming constructs — a useful check, not a certificate of perfect navigation.</li>
+<li><b style="color:var(--ink)">Source integrity.</b> Re-run Get-FileHash on the original. Microsoft's Get-FileHash documentation states that changing even one character changes the hash and identical hash values mean identical contents: the original's unchanged digest proves you never modified it.</li>
+<li><b style="color:var(--ink)">Filing.</b> Only when every check passes does the bookmarked file earn its name. Freeze it as <code>Author-Year-slug-bookmarked.pdf</code> — the same field order as <code>YYYY_FirstAuthor_ShortTitle</code> plus a suffix — and keep the hashed source beside it as your copy of record.</li>
+</ul>
+<h2 id="mistakes">Three bookmarking habits to retire</h2>
+<h3>Saving the outline over the only copy</h3>
+<p>A script that opens <code>source.pdf</code> and saves back to <code>source.pdf</code> replaces your copy of record, and an incremental save can leave the old outline objects inside the file even though a viewer shows the new tree. Always save under a new filename with nonzero garbage collection, export any existing outline first, and verify the source's SHA-256 hash afterwards. If you want a different structure, rerun from the untouched source instead of stacking replacements.</p>
+<h3>Building a level jump or a stale page target</h3>
+<p>PyMuPDF requires the first row to be level 1 and each next level to be at most one greater than the previous row; a jump from 1 to 3 is invalid. Page numbers must be 1-based and within <code>doc.page_count</code>, and they go stale as soon as you merge, split or insert pages. Freeze page order first, validate every row against the actual page count, and re-derive destinations after any page surgery.</p>
+<h3>Trusting get_toc() as proof of correct navigation</h3>
+<p><code>get_toc()</code> returning the rows you wrote proves the outline was stored, not that each title matches the heading on its target page, that the reader sees a sensible hierarchy, or that the file is structurally clean. Pair the ledger comparison with clicked-through rendered destinations, <code>qpdf --check</code> and an unchanged source hash, and record every failure with its denominator in your ledger.</p>
+<h2 id="benchmarks">Benchmarks: the bookmark ledger</h2>
+<p>Do not trust any bookmarking claim — including this guide's — without your own corpus and conditions. Run this reproducible test on a mid-range Windows 11 laptop (16&nbsp;GB RAM), in airplane mode after installing PyMuPDF and qpdf:</p>
+<ul>
+<li><b style="color:var(--ink)">Corpus.</b> Three PDFs you own: a born-digital paper with no bookmarks, a long report with an existing nested outline you export first, and a scanned PDF with rotated or cropped pages. Copy each into a working folder; leave originals untouched.</li>
+<li><b style="color:var(--ink)">Offline notes.</b> Disconnect the network. Record OS, Python, PyMuPDF and qpdf versions, your bookmark ledger filename, and every command's printed output.</li>
+<li><b style="color:var(--ink)">Measure honestly.</b> Report each check with its denominator: "report.pdf: 41 pages, 18/18 outline rows matched against ledger, 3/3 clicked destinations on the right heading, qpdf --check exit 0 on copy, original SHA-256 unchanged" is a report. "Bookmarks added successfully" is not.</li>
+<li><b style="color:var(--ink)">Prove it.</b> For each output, rerun <code>check_bookmarks.py</code> against its ledger, click through first/middle/last destinations in a viewer, run <code>qpdf --check</code> on both files and re-hash the source. Record every level adjustment and every retargeted destination.</li>
+</ul>
+<pre>bookmark ledger — date | OS | Python | PyMuPDF + qpdf versions | airplane mode
+file | pages | bytes | SHA-256 before | existing outline exported? (Y/N + rows)
+bookmark rows | max level | target pages | ledger filename
+rows matched against ledger (N/N) | clicked destinations correct (M/M)
+qpdf --check exit (copy + source) | original SHA-256 after | identical?
+filing name | Author-Year-slug-bookmarked.pdf | original untouched as copy of record</pre>
+<h3>When this workflow breaks</h3>
+<p>Bookmarking is structural, so several failure modes are inherent rather than fixable by a flag. <code>set_toc()</code> deletes existing bookmarks before writing the new tree, so a blind replacement destroys an outline you may have spent hours building; export <code>get_toc()</code> first or use <code>set_toc_item()</code> for surgical edits. Level jumps and out-of-range 1-based page targets must be caught before saving, and destinations go stale after any merge or split, so bookmark last. A bookmark points to a page number, not to a verified printed heading: <code>get_toc()</code> cannot tell you that row 7's title describes the wrong section, which is why clicked-through samples matter. Bookmarks work on scanned pages but do not add searchable body text. Digitally signed PDFs should be bookmarked before signing, because changing the outline invalidates the signature; encrypted PDFs require a password you are entitled to use before you can save a modified copy. Very large outlines cost more to replace wholesale, making <code>set_toc_item()</code> the better tool. qpdf's <code>--check</code> exit 0 certifies syntax only, and the original-hash check only proves you did not modify the source. Finally, bookmarking is not page numbering (visible labels on page content), merge &amp; split (page recombination), OCR/searchable scans (text layers), redaction (removing content), compression (shrinking bytes), renaming (filenames), password protection (an access gate) or backup (recovery copies): it adds navigation metadata to a derived copy while the PDF stays untouched. Keep a dated offline generation of your originals and freeze every checked copy's name.</p>
+<h2 id="series">Where this guide fits in the series</h2>
+<p>This guide owns building a structured outline tree on a derived Windows copy and proving every title, level and destination page — and does not stamp visible labels, add OCR text layers, recombine pages or manage backup generations.</p>
+<ul>
+<li><a href="/articles/add-page-numbers-to-pdf-files-offline-windows">Add Page Numbers to PDF Files Offline on Windows</a> — stamps sequential, extractable labels on page content; a different output from outline metadata, so keep the two derived copies separate unless you deliberately run both from the same untouched source.</li>
+<li><a href="/articles/merge-and-split-pdf-files-offline-windows">Merge and Split PDF Files Offline on Windows</a> — recombines pages with a page ledger; run it before bookmarking because every destination page number changes when page order changes.</li>
+<li><a href="/articles/make-scanned-documents-searchable-offline-windows">Make Scanned Documents Searchable Offline on Windows</a> — adds a text layer to scanned page images; bookmarks still work on image-only pages, but they do not make the body searchable.</li>
+</ul>
+<h2 id="faq">FAQ: adding PDF bookmarks offline</h2>
+<h3>Can I add bookmarks to a PDF without uploading it?</h3><p>Yes. PyMuPDF is a local Python library and qpdf is a local command-line tool: install them once, disconnect the network, and run both on your Windows PC. The sample script reads your source, writes a separate bookmarked copy, and checks the saved outline with get_toc(). No file leaves your machine, and the original is never overwritten.</p>
+<h3>Will adding bookmarks change the PDF I started from?</h3><p>No, if you follow the copy-first rule. Hash the source with Get-FileHash, open it in PyMuPDF, and save the outlined document under a new name with garbage=4, deflate=True. Re-hash the source at the end: identical SHA-256 digests prove the original stayed the copy of record. A bookmarked PDF is a derived navigation copy, not a replacement for the original.</p>
+<h3>What happens to the bookmarks already in my PDF?</h3><p>Document.set_toc() replaces the entire outline tree: PyMuPDF documents that it first deletes all existing bookmarks and then creates a new tree from the entries you pass. Export the existing outline with get_toc() into a ledger before you run a replacement, merge any entries you want to keep, or use set_toc_item() to change selected entries without rebuilding the whole tree.</p>
+<h3>Do bookmarks work on scanned PDFs or rotated pages?</h3><p>Yes: bookmarks are outline entries pointing to page numbers, so they work on image-only pages and rotated pages without changing the page pixels. They do not make a scanned document's body searchable — that needs a separate OCR text layer. Because a bookmark destination is a 1-based page number, a rotation or crop box only matters if you also specify an exact destination point and zoom with get_toc(False).</p>
+<h3>How do I know every bookmark points to the right page?</h3><p>Compare the saved get_toc() list against a separate bookmark ledger you wrote before running the script: same row count, same order, same level, same title, and the same 1-based target page for every row. Then open the bookmarked PDF in a viewer, click through to the first, a middle and the last destination, run qpdf --check, and re-hash the original. A script that exits without error proves none of those things by itself.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://pymupdf.readthedocs.io/en/latest/" target="_blank" rel="noopener">PyMuPDF documentation — Document: metadata, table of contents and viewer settings</a>: Document.set_toc() entry format <code>[lvl, title, page[, dest]]</code>, level and 1-based page rules, the two-step delete-then-rebuild behavior, Document.get_toc() with <code>simple=True/False</code> destination dictionaries, and Document.set_toc_item() for targeted edits — the bookmark build and verification steps in this guide.</li>
+<li><a href="https://pymupdf.readthedocs.io/en/latest/" target="_blank" rel="noopener">PyMuPDF documentation — Document: saving and optimizing</a>: Document.save() parameters including <code>garbage</code> (positive values exclude incremental saving; <code>4</code> checks streams for duplication), <code>deflate</code> and <code>incremental=False</code> default — the clean-copy save rule in this guide.</li>
+<li><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000277.shtml" target="_blank" rel="noopener">Library of Congress — PDF, Version 1.7 (ISO 32000-1:2008)</a>: PDF as a general, formatted, page-oriented document representation language whose content inventory includes annotations, metadata, hypertext links and bookmarks — why bookmarks are navigation structure rather than printed page ink.</li>
+<li><a href="https://qpdf.readthedocs.io/en/stable/" target="_blank" rel="noopener">qpdf documentation — Running qpdf</a>: <code>--check</code> exit 0 indicates syntactic correctness (2 for errors, 3 for warnings), while a file with no reported errors may still have errors in stream data content or non-conforming constructs — the structural check on the derived copy and its honest limit.</li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash" target="_blank" rel="noopener">Microsoft Learn — Get-FileHash</a>: SHA-256 by default; identical hash values mean identical file contents and changing even one character changes the hash — the proof that bookmarking left the original untouched.</li>
+</ul>
+<h2 id="methodology">Methodology</h2>
+<p>This guide follows a researcher → writer → optimizer pass: take one researched keyword ("add bookmarks to pdf files offline windows"), check what already ranks around offline PDF bookmarking, cover that workflow, then add the set_toc() replace-tree trap, the level and 1-based destination rules, the separate-ledger check and the clicked-destination gap generic results miss. No search-volume or difficulty figures are claimed. External claims cite primary sources only — the PyMuPDF, Library of Congress, qpdf and Microsoft Get-FileHash documentation — each opened and verified for this guide before publication. The benchmark protocol above is a reproducible reader test (mid-range Windows 11 laptop, 16&nbsp;GB RAM, airplane mode), not a measured result for any specific machine. VisiDocsverse discloses that it is the maker of the product discussed; VisiDocsverse does not edit PDF outlines — where it fits is importing the source PDF and its bookmarked copy as documents in your local 3D universe, and where a reference manager's bibliography is the right tool — Zotero alongside, for example — keep it for citations. Internal links point only to existing pages; conversion links point only to the public trial page and checkout. Corrections go through the <a href="/#contact">contact section</a>; verified fixes update the revision date.</p>
+<div class="ctabox"><div class="eyebrow">Ordered pages. Calm orbits.</div><h2>Your PDFs, orbiting.</h2><p class="sub" style="margin:0 auto 22px;text-align:center">$4/month, billed twice a year · Offline-first · Cancel anytime</p><a class="btn btn-gold" href="https://dodo.pe/visidocsverse" target="_blank" rel="noopener">Get VisiDocsverse</a></div>
+<p class="backlink"><a href="/articles">Back to all articles</a></p>
+<p class="backlink"><a href="/">Back to the homepage</a></p>
+</main>
+<footer><div class="wrap">
+  <span><img class="fmark" src="https://user.uploads.dev/file/d3fafab83015367c8e11dd9ec7d31a41.png" alt="" width="22" height="22"> VISIDOCSVERSE — a living 3D document universe.</span>
+  <span class="fl"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/articles">Articles</a><a href="/editorial">Editorial policy</a><a href="/about">About</a><a href="/affiliates">Affiliates</a></span>
+  <span>Checkout & licensing by Dodo Payments · Your files never leave your PC.</span>
+</div></footer>
+
+
+</body>
+</html>

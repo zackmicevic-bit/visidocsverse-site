@@ -64,6 +64,7 @@ const CLUSTERS = {
   'redact-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF redaction &amp; sanitization'],
   'extract-tables-from-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF table extraction'],
   'add-page-numbers-to-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF page numbering'],
+  'add-bookmarks-to-pdf-files-offline-windows': ['Offline &amp; security workflows', 'PDF bookmarks &amp; outlines'],
 };
 const hubPath = path.join(ROOT, 'articles.html');
 const hub = fs.readFileSync(hubPath, 'utf8');
