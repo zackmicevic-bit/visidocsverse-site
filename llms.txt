@@ -43,6 +43,8 @@
 
 ### Offline & Security Workflows
 
+- Crop PDF Files Offline on Windows :: https://visidocsverse.com/articles/crop-pdf-files-offline-windows :: Crop PDF files offline on Windows: tighten page boxes on a copy with PyMuPDF, check every page against a ledger, keep originals untouched. Free trial.
+
 - Add Bookmarks to PDF Files Offline on Windows :: https://visidocsverse.com/articles/add-bookmarks-to-pdf-files-offline-windows :: Add bookmarks to PDF files offline on Windows: build a nested outline on a copy, check every title and page target, keep originals untouched. Free trial.
 
 - Add Page Numbers to PDF Files Offline on Windows :: https://visidocsverse.com/articles/add-page-numbers-to-pdf-files-offline-windows :: Add page numbers to PDF files offline on Windows: stamp sequential numbers on a copy, verify every page, and keep the original untouched. Free trial.

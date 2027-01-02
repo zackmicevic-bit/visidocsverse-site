@@ -311,6 +311,18 @@
       "meta": "Add bookmarks to PDF files offline on Windows: build a nested outline on a copy, check every title and page target, keep originals untouched. Free trial.",
       "published": true,
       "publishedDate": "2027-01-01"
+    },
+    {
+      "date": "2027-01-02",
+      "slug": "crop-pdf-files-offline-windows",
+      "file": "scheduled/2027-01-02-crop-pdf-files-offline-windows.html",
+      "title": "Crop PDF Files Offline on Windows",
+      "keyword": "crop pdf files offline windows",
+      "minutes": 9,
+      "blurb": "Trim wide margins on a derived copy with set_cropbox(), then prove every page rectangle, clipped text extraction and unchanged source hash while the original stays intact.",
+      "meta": "Crop PDF files offline on Windows: tighten page boxes on a copy with PyMuPDF, check every page against a ledger, keep originals untouched. Free trial.",
+      "published": true,
+      "publishedDate": "2027-01-02"
     }
   ]
 }
